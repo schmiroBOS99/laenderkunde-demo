@@ -1,0 +1,43 @@
+/* Rechtliches: Dialog in der App und eigene Seite rechtliches.html */
+.recht-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 14px;
+}
+.btn-klein { padding: 6px 12px; font-size: .95rem; }
+.recht-teil { scroll-margin-top: 64px; }   /* unter dem klebenden Dialogkopf */
+.recht-seite .recht-teil { scroll-margin-top: 72px; }   /* unter der Kopfzeile */
+.recht-teil + .recht-teil { margin-top: 18px; padding-top: 14px; border-top: 2px dashed var(--rand); }
+.recht-teil h2 { font-family: var(--f-titel); font-size: 1.3rem; margin: 0 0 8px; }
+.quellen { list-style: none; padding-left: 0 !important; }
+.quellen li { margin: 0 0 10px; line-height: 1.35; }
+.quellen small { color: var(--muted); }
+.anbieter { line-height: 1.45; }
+.recht-teil a { color: var(--orange-dark); overflow-wrap: anywhere; }
+
+/* Fußzeile der Startseite */
+.home-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 14px;
+  margin: 22px 0 6px;
+  font-size: .9rem;
+}
+.home-fuss button {
+  background: none;
+  border: 0;
+  padding: 6px 4px;
+  color: var(--fg);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+@media (pointer: coarse) { .home-fuss button { min-height: 44px; } }
+
+/* Eigene Seite (rechtliches.html) */
+.recht-seite { max-width: 760px; margin: 0 auto; padding: 16px 18px 40px; }
+.recht-seite .recht-teil { background: var(--card); border: 2px solid var(--rand); border-radius: 14px;
+  box-shadow: var(--schatten); padding: 16px 18px; margin-top: 16px; border-top-style: solid; }
+.recht-seite h3 { font-size: 1.05rem; margin: 14px 0 6px; }

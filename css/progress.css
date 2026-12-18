@@ -3,8 +3,9 @@
 .stat-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .stat-group {
   margin: 18px 0 10px;
-  color: var(--muted);
-  font-size: .8rem;
+  color: var(--orange-dark);
+  font-size: .95rem;
+  font-family: var(--f-titel); font-weight: 400;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
@@ -17,11 +18,13 @@
   height: 40px;
   border-radius: 12px;
   background: var(--c);
-  box-shadow: 0 3px 0 var(--c-dark);
+  border: var(--rand);
+  box-shadow: var(--schatten-klein);
   flex: none;
 }
 .stat-main { flex: 1; min-width: 0; }
-.stat-label { display: flex; justify-content: space-between; gap: 8px; font-weight: 800; margin-bottom: 4px; }
+.stat-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; font-weight: 700; margin-bottom: 4px; }
+.stat-zahl { margin-left: auto; white-space: nowrap; }
 .stat-zahl { color: var(--muted); font-variant-numeric: tabular-nums; }
 .stat-bar {
   display: flex;
@@ -48,3 +51,42 @@
 @media (max-width: 480px) {
   .legend-mini { display: none; }
 }
+
+/* Kopf mit Reitern Übersicht | Weltkarte */
+.lernstand-kopf { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.lernstand-kopf h1 { margin: 0; font-size: 2rem; }
+.reiter { display: flex; gap: 6px; padding: 4px; border: var(--rand); border-radius: 999px; background: var(--card); box-shadow: var(--schatten-klein); }
+.reiter a { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; color: var(--muted); font-weight: 700; text-decoration: none; }
+.reiter a[aria-current] { background: var(--green); color: var(--tinte); }
+.lernstand-karte { max-width: 1100px; margin: 0 auto; }
+
+/* Rangabzeichen: Höhenstufen von Creme bis Gold */
+.rang {
+  display: inline-block;
+  padding: 1px 9px;
+  border-radius: 999px;
+  border: 2px solid var(--braun);
+  font-family: var(--f-titel);
+  font-weight: 400;
+  font-size: .8rem;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  background: var(--card);
+}
+.rang-gross { font-size: 1.4rem; padding: 4px 18px; box-shadow: var(--schatten-klein); }
+.rang-leer { border-color: var(--border); color: var(--muted); }
+.rang-entdecker { background: var(--st-neu); color: var(--fg); }
+.rang-lehrling { background: var(--blue); color: var(--tinte); }
+.rang-routinier { background: var(--st-gewusst); color: var(--tinte); }
+.rang-experte { background: var(--st-gelernt); color: #fff; }
+.rang-meister { background: var(--purple); color: var(--tinte); }
+.rang-grossmeister { background: var(--st-gold); color: var(--tinte); }
+.stat-name .rang { margin-left: 6px; }
+
+.rang-gesamt { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+.rang-info { color: var(--muted); font-weight: 700; font-size: .9rem; }
+.rang-gruppen { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.rang-gruppen li { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border: 2px solid var(--border); border-radius: var(--radius); font-weight: 700; }
+.rang-liste { list-style: none; padding: 0; }
+.rang-liste li { margin-bottom: 8px; }
+.stat-name .rang-entdecker, .rang-gruppen .rang-entdecker { background: none; border-color: var(--border); color: var(--muted); }

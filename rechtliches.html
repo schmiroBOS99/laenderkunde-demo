@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Terra Cognita</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/app/favicon.svg" type="image/svg+xml">
+  <script src="js/design.js"></script>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/rechtliches.css">
+</head>
+<body>
+  <!-- Öffentliche Seite für Datenschutz/Impressum/Quellen (Play Store). Sprache: ?lang=de|en, Teil: #datenschutz usw. -->
+  <header class="topbar">
+    <a class="logo" href="./">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Terra Cognita</span>
+    </a>
+  </header>
+  <main class="recht-seite" id="app"></main>
+  <script type="module">
+    import { sprache, t } from './js/i18n/index.js';
+    import { el } from './js/ui/dom.js';
+    import { TEILE, titel, inhalt } from './js/ui/rechtliches.js';
+    const andere = sprache === 'en' ? ['de', 'Deutsch'] : ['en', 'English'];
+    document.title = `Terra Cognita – ${t('Rechtliches')}`;
+    document.getElementById('app').replaceChildren(
+      el('nav', { class: 'recht-nav' },
+        ...TEILE.map(teil => el('a', { class: 'btn btn-klein', href: `#${teil}` }, titel(teil))),
+        el('a', { class: 'btn btn-klein', href: `?lang=${andere[0]}${location.hash}` }, andere[1])),
+      ...TEILE.map(teil => el('section', { class: 'recht-teil', id: teil }, el('h2', {}, titel(teil)), ...inhalt(teil))));
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  </script>
+</body>
+</html>

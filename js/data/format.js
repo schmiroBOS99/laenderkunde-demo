@@ -1,18 +1,20 @@
-// Rundung und deutsches Zahlenformat für Eigenschaftswerte.
-const nf = (opts) => new Intl.NumberFormat('de-DE', opts);
+// Rundung und Zahlenformat (Sprache der App) für Eigenschaftswerte.
+import { t, LOCALE, sprache } from '../i18n/index.js';
+
+const nf = (opts) => new Intl.NumberFormat(LOCALE, opts);
 const SIG3 = nf({ maximumSignificantDigits: 3 });
 const GANZ = nf({ maximumFractionDigits: 0 });
 const DEZ1 = nf({ minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const DEZ2 = nf({ minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 const STUFEN = [
-  [1e12, 'Bio.'],
-  [1e9, 'Mrd.'],
-  [1e6, 'Mio.'],
+  [1e12, t('Bio.')],
+  [1e9, t('Mrd.')],
+  [1e6, t('Mio.')],
 ];
 
 const roundSig = (v, n = 3) => (v === 0 ? 0 : Number(v.toPrecision(n)));
-const ca = (exact, rounded, text) => (exact === rounded ? text : 'ca. ' + text);
+const ca = (exact, rounded, text) => (exact === rounded ? text : t('ca. ') + text);
 
 // Zahl ohne Einheit nach Rundungsregel.
 export function formatNumber(v, rule) {
@@ -41,7 +43,8 @@ export function formatValue(country, prop) {
   if (v === null || v === undefined || v === '') return null;
   if (prop.typ === 'text') return String(v);
   const zahl = (prop.vorsatz ?? '') + formatNumber(v, prop.rundung);
-  const text = prop.einheit ? `${zahl} ${prop.einheit}` : zahl;
+  // Englisch: „51%“ ohne Leerzeichen.
+  const text = !prop.einheit ? zahl : prop.einheit === '%' && sprache === 'en' ? `${zahl}%` : `${zahl} ${prop.einheit}`;
   const name = prop.namensfeld && country[prop.namensfeld];
   return name ? `${name}: ${text}` : text;
 }

@@ -1,46 +1,103 @@
 :root {
-  --bg: #f6f2ec;
-  --fg: #2d2a26;
-  --muted: #736d65;
-  --card: #ffffff;
-  --border: #e4ddd3;
-  --radius: 16px;
-  --radius-lg: 22px;
+  color-scheme: light;
+  /* Stil „Topo“: Creme, Braun, Orange, Fluss-Türkis */
+  --bg: #fdeed6;
+  --fg: #3a2410;
+  --muted: #75573a;
+  --tinte: #3a2410;           /* Schrift auf farbigen Flächen (in beiden Modi dunkel) */
+  --c-fg: var(--fg);          /* Schrift auf --c; farbe() setzt --tinte */
+  --card: #fff6e6;
+  --border: #ecd6b4;          /* helle Linien, Balkenhintergrund */
+  --braun: #5b3511;
+  --rand: 2px solid var(--braun);
+  --schatten: 3px 3px 0 var(--braun);
+  --schatten-klein: 2px 2px 0 var(--braun);
+  --radius: 14px;
+  --radius-lg: 18px;
+  --f-titel: 'Lilita One', 'Fira Sans', system-ui, sans-serif;
 
-  /* Kachelfarben: Fläche + dunklere Kante */
-  --blue: #7cc4f0;    --blue-dark: #55a2d2;
-  --orange: #f7b05b;  --orange-dark: #d68d36;
-  --yellow: #f5c84c;  --yellow-dark: #d3a52a;
-  --pink: #f497bd;    --pink-dark: #d2729b;
-  --green: #8ccd5f;   --green-dark: #68aa3d;
-  --purple: #c7a6f9;  --purple-dark: #a383d9;
-  --teal: #6fd0c4;    --teal-dark: #49aea1;
-  --coral: #f59a8a;   --coral-dark: #d47868;
+  /* Kachelfarben: Fläche + dunkler Ton für Symbole/Schrift auf Creme */
+  --blue: #8fd6dc;    --blue-dark: #276f78;
+  --orange: #ef8f0e;  --orange-dark: #9a5700;
+  --yellow: #f2b632;  --yellow-dark: #94680a;
+  --pink: #efa48f;    --pink-dark: #a9503a;
+  --green: #a9cf73;   --green-dark: #4f7a22;
+  --purple: #c4b0d9;  --purple-dark: #6e5191;
+  --teal: #7fc4b3;    --teal-dark: #2f7a68;
+  --coral: #e8784f;   --coral-dark: #9c3f1c;
 
-  /* Lernstand-Stufen */
-  --st-gelernt: #2e8b47;        --st-gelernt-dark: #1e6532;
-  --st-gewusst: #7fce5b;        --st-gewusst-dark: #5ead3b;
-  --st-nicht_gewusst: #f06a6a;  --st-nicht_gewusst-dark: #cc4848;
-  --st-neu: #c7a6f9;            --st-neu-dark: #a383d9;
+  /* Lernstand-Stufen (Höhenschichten-Farben) */
+  --st-gold: #f2b632;           --st-gold-dark: #94680a;
+  --st-gelernt: #437a40;        --st-gelernt-dark: #2f5f2d;
+  --st-gewusst: #a9cf73;        --st-gewusst-dark: #4f7a22;
+  --st-nicht_gewusst: #e8784f;  --st-nicht_gewusst-dark: #9c3f1c;
+  --st-neu: #efe2c6;            --st-neu-dark: #75573a;
 
-  --ok: #5cc15c;      --ok-dark: #3e9d3e;
-  --bad: #f06a6a;     --bad-dark: #cc4848;
-  --accent: var(--blue-dark);
-  --accent-fg: #ffffff;
+  --ok: #a9cf73;      --ok-dark: #4f7a22;
+  --bad: #e8784f;     --bad-dark: #9c3f1c;
+  --meer: #d6f0f2;    --kein-wert: #cdbfa6;    --keine-daten: #f7ecd8;
+  --info-grund: rgba(255, 246, 230, .8);
+  --pill-rand: #d9b98a;
+  --accent: var(--orange);
+  --accent-fg: #3a2410;
 }
+
+
+/* Dunkel („Topo bei Nacht“): Klasse .dunkel am <html> (js/design.js: Hell/Dunkel/System). Farbige Flächen bleiben hell
+   mit dunkler Schrift (--tinte); Ränder und Versatz-Schatten werden hell (--braun). */
+:root.dunkel {
+  color-scheme: dark;
+  --bg: #211710;
+  --fg: #f8e8cf;
+  --muted: #c9ab86;
+  --card: #33251a;
+  --border: #4b3828;
+  --braun: #d8b483;
+  --pill-rand: #6b5139;
+  --info-grund: rgba(51, 37, 26, .85);
+  --blue-dark: #8fd6dc;
+  --orange-dark: #f5a740;
+  --yellow-dark: #f2c25a;
+  --pink-dark: #f2ae9b;
+  --green-dark: #b7da8c;
+  --purple-dark: #cdbbe2;
+  --teal-dark: #8fd2c1;
+  --coral-dark: #f29372;
+  --st-gold-dark: #f2c25a;
+  --st-gelernt-dark: #8fc78b;
+  --st-gewusst-dark: #b7da8c;
+  --st-nicht_gewusst-dark: #f29372;
+  --st-neu: #4b3a2a;            --st-neu-dark: #c9ab86;
+  --ok-dark: #b7da8c;
+  --bad-dark: #f29372;
+  --meer: #1f3b3f;    --kein-wert: #5c4b39;    --keine-daten: #2b1f16;
+}
+.dunkel body::before { filter: invert(1) hue-rotate(180deg); opacity: .45; }
+/* Farbige Flächen behalten die helle Optik: dunkle Kontur, cremefarbene Einlagen */
+.dunkel .tile, .dunkel .tile-subs .btn, .dunkel .heute-weiter, .dunkel .card-front, .dunkel .stufe-btn, .dunkel .btn-bad, .dunkel .serie-balken > div, .dunkel .pill input:checked + .pill-body, .dunkel .gruppe.voll .gruppe-alle, .dunkel .reiter a[aria-current], .dunkel .rang:not(.rang-entdecker):not(.rang-leer) { --braun: #3a2410; --card: #fff6e6; }
+.dunkel .dialog::backdrop { background: rgba(0, 0, 0, .6); }
+
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  font-weight: 600;
+  font-family: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   background: var(--bg);
   color: var(--fg);
   line-height: 1.4;
 }
+/* Höhenlinien-Hintergrund (assets/topo.svg, erzeugt von scripts/topo_hintergrund.js) */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url('../assets/topo.svg') center / cover no-repeat;
+  pointer-events: none;
+}
 
-h1, h2, h3 { font-weight: 900; letter-spacing: -.01em; }
+h1, h2, h3 { font-family: var(--f-titel); font-weight: 400; letter-spacing: .01em; }
 
 #app {
   max-width: 1100px;
@@ -67,6 +124,16 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 }
 
 /* Kopfleiste */
+/* Android-App (Rand bis zum Bildschirmrand): Abstand zu Statusleiste, Kamera-Aussparung und Gestenleiste.
+   env() bzw. die von Capacitor gesetzten --safe-area-inset-* (ältere WebViews). */
+:root {
+  --sicher-oben: max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px));
+  --sicher-unten: max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px));
+  --sicher-links: max(env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  --sicher-rechts: max(env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px));
+}
+body { padding-bottom: var(--sicher-unten); padding-left: var(--sicher-links); padding-right: var(--sicher-rechts); }
+
 .topbar {
   position: sticky;
   top: 0;
@@ -75,9 +142,9 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 16px;
+  padding: calc(10px + var(--sicher-oben)) 16px 10px;
   background: var(--bg);
-  border-bottom: 2px solid var(--border);
+  border-bottom: var(--rand);
 }
 
 .logo {
@@ -86,18 +153,14 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   gap: 10px;
   color: var(--fg);
   text-decoration: none;
-  font-size: 1.3rem;
-  font-weight: 900;
+  font-family: var(--f-titel);
+  font-size: 1.4rem;
 }
+/* Logo: App-Icon (Terra Cognita, T-O-Karte als Monogramm T + C) */
 .logo-mark {
   width: 36px;
   height: 36px;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 40%, var(--green) 0 22%, transparent 23%),
-    radial-gradient(circle at 70% 70%, var(--green) 0 16%, transparent 17%),
-    var(--blue);
-  box-shadow: inset 0 -3px 0 var(--blue-dark);
+  background: url(../assets/app/favicon.svg) center / contain no-repeat;
 }
 
 .topnav { display: flex; gap: 4px; }
@@ -109,52 +172,54 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   border-radius: 12px;
   color: var(--fg);
   text-decoration: none;
-  font-weight: 800;
+  font-weight: 700;
+  border: 2px solid transparent;
 }
-.nav-info { border: 0; background: none; font-size: 1rem; }
-.topnav a:hover, .nav-info:hover { background: var(--border); }
-.topnav a[aria-current="page"] { background: var(--card); box-shadow: 0 3px 0 var(--border); }
+.nav-info { background: none; font-size: 1rem; }
+.topnav a:hover, .nav-info:hover { background: var(--card); }
+.topnav a[aria-current="page"] { background: var(--card); border: var(--rand); }
 
-/* 3D-Knopf: Farbe über --c / --c-dark */
+/* Knopf: Fläche --c, brauner Rand mit Versatz-Schatten */
 .btn {
   --c: var(--card);
-  --c-dark: var(--border);
+  --c-fg: var(--fg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 12px 18px;
-  border: 0;
+  padding: 11px 18px;
+  border: var(--rand);
   border-radius: var(--radius);
   background: var(--c);
-  color: var(--fg);
-  font-weight: 800;
-  font-size: 1.05rem;
+  color: var(--c-fg);
+  font-family: var(--f-titel);
+  font-size: 1.1rem;
   text-decoration: none;
-  box-shadow: 0 5px 0 var(--c-dark);
+  box-shadow: var(--schatten);
   transition: transform .08s, box-shadow .08s;
 }
-.btn:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 var(--c-dark); }
+.btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--braun); }
 .btn-block { width: 100%; }
-.btn-big { padding: 16px 20px; font-size: 1.25rem; }
-.btn-primary { --c: var(--blue); --c-dark: var(--blue-dark); }
-.btn-ok { --c: var(--ok); --c-dark: var(--ok-dark); color: #fff; }
-.btn-bad { --c: var(--bad); --c-dark: var(--bad-dark); color: #fff; }
+.btn-big { padding: 15px 20px; font-size: 1.35rem; }
+.btn-primary { --c: var(--orange); --c-fg: var(--tinte); }
+.btn-ok { --c: var(--ok); }
+.btn-bad { --c: var(--bad); --c-fg: var(--tinte); }
 
 .link {
   background: none;
   border: 0;
   padding: 0;
-  color: var(--accent);
-  font-weight: 800;
+  color: var(--orange-dark);
+  font-weight: 700;
   text-decoration: underline;
 }
 
 /* Lernstand-Farben für Karte (fill), Legende und Balken (background) */
-.s-gelernt { fill: var(--st-gelernt); background: var(--st-gelernt); }
-.s-gewusst { fill: var(--st-gewusst); background: var(--st-gewusst); }
-.s-nicht_gewusst { fill: var(--st-nicht_gewusst); background: var(--st-nicht_gewusst); }
-.s-neu { fill: var(--st-neu); background: var(--st-neu); }
+.s-gold { fill: var(--st-gold); background: var(--st-gold); color: var(--tinte); }
+.s-gelernt { fill: var(--st-gelernt); background: var(--st-gelernt); color: #fff; }
+.s-gewusst { fill: var(--st-gewusst); background: var(--st-gewusst); color: var(--tinte); }
+.s-nicht_gewusst { fill: var(--st-nicht_gewusst); background: var(--st-nicht_gewusst); color: var(--tinte); }
+.s-neu { fill: var(--st-neu); background: var(--st-neu); color: var(--fg); }
 
 /* Info-Knopf (Erklärungen) */
 .info-btn {
@@ -177,13 +242,13 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100vh - 64px);
   padding: 0;
-  border: 0;
+  border: var(--rand);
   border-radius: var(--radius-lg);
   background: var(--card);
   color: var(--fg);
-  box-shadow: 0 6px 0 var(--border), 0 20px 50px rgba(0, 0, 0, .25);
+  box-shadow: 4px 4px 0 var(--braun), 0 20px 50px rgba(0, 0, 0, .25);
 }
-.dialog::backdrop { background: rgba(45, 42, 38, .45); }
+.dialog::backdrop { background: rgba(58, 36, 16, .45); }
 .dialog-head {
   position: sticky;
   top: 0;
@@ -209,12 +274,13 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .dialog-body { padding: 0 20px 20px; }
 .dialog-body h3 {
   margin: 18px 0 8px;
-  color: var(--muted);
-  font-size: .8rem;
+  color: var(--orange-dark);
+  font-size: .9rem;
   letter-spacing: .06em;
   text-transform: uppercase;
 }
 .dialog-body p { margin: 0 0 10px; }
+.knopfzeile { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .dialog-body ul { padding-left: 20px; margin: 0 0 10px; }
 .dialog-body li { margin-bottom: 6px; }
 .dialog-close { font-size: 1.4rem; line-height: 1; }
@@ -225,10 +291,11 @@ button:disabled { cursor: not-allowed; opacity: .5; }
   height: 38px;
   border-radius: 12px;
   background: var(--c);
-  box-shadow: 0 3px 0 var(--c-dark);
+  border: var(--rand);
+  box-shadow: var(--schatten-klein);
 }
 .fakten { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 14px 0 0; font-size: .92rem; }
-.fakten dt { color: var(--muted); font-weight: 800; }
+.fakten dt { color: var(--muted); font-weight: 700; }
 .fakten dd { margin: 0; }
 .erkl-liste { list-style: none; padding: 0; }
 .erkl-liste li { display: grid; grid-template-columns: 28px 1fr; gap: 8px; margin-bottom: 10px; }
@@ -236,11 +303,12 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 .erkl-bereich { color: var(--muted); }
 .legende-status { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 
-/* Weiße Fläche für Abschnitte */
+/* Fläche für Abschnitte */
 .panel {
   background: var(--card);
+  border: var(--rand);
   border-radius: var(--radius-lg);
-  box-shadow: 0 4px 0 var(--border);
+  box-shadow: var(--schatten);
   padding: 16px 18px 18px;
   margin: 0 0 16px;
 }
@@ -252,4 +320,27 @@ button:disabled { cursor: not-allowed; opacity: .5; }
 @media (max-width: 480px) {
   .topnav a, .nav-info { padding: 8px; }
   .topnav a span, .nav-info span { display: none; }
+}
+
+/* Zweifarbige Symbole: braune Kontur, Fläche in der Kategoriefarbe */
+svg.icon.zwei { color: var(--braun); stroke-width: 1.8; stroke-linejoin: round; }
+.icon .f { fill: var(--i-fill, var(--c, var(--card))); }
+.icon .w { fill: var(--card); }
+.icon .b { fill: currentColor; }
+.btn .icon, .pill input:checked + .pill-body .icon { --i-fill: var(--card); }
+.btn .icon .w, .pill input:checked + .pill-body .icon .w { fill: var(--bg); }
+
+/* Touch-Geräte: Ziele mind. 44–48 px. Kleine Symbol-Knöpfe und Textlinks behalten ihre Optik,
+   bekommen aber eine unsichtbar vergrößerte Trefferfläche (::after). */
+@media (pointer: coarse) {
+  .topnav a, .nav-info, .logo { min-height: 48px; min-width: 48px; justify-content: center; }
+  .pill-body { min-height: 48px; }
+  .reiter a, .serie-ziel, .land-stufe, .stufe-btn, .btn-gewusst, .btn-nicht { min-height: 44px; }
+  .cards:has(.card-lernen) { --karte-h: 16.375rem; }
+  .link, .info-btn, .gruppe-alle, .sprech-btn, .schaetz-ok, .schaetz-weiss-nicht { position: relative; }
+  .link::after, .info-btn::after, .gruppe-alle::after, .sprech-btn::after, .schaetz-ok::after, .schaetz-weiss-nicht::after {
+    content: '';
+    position: absolute;
+    inset: -12px;
+  }
 }

@@ -1,0 +1,57 @@
+Terra Cognita – Lizenzen der verwendeten Software und Daten / Licences of third-party software and data
+========================================================================================================
+
+Datenquellen und ihre Lizenzen: in der App unter Info → „Rechtliches & Quellen“ bzw. rechtliches.html#quellen.
+Data sources and their licences: in the app under Info → “Legal & sources” or rechtliches.html#quellen.
+
+
+ISC License
+-----------
+D3 7.9.0                 Copyright 2010-2023 Mike Bostock   https://d3js.org
+topojson-client 3.1.0    Copyright 2019 Mike Bostock        https://github.com/topojson/topojson-client
+world-atlas 2.0.2        Copyright 2013-2019 Mike Bostock   https://github.com/topojson/world-atlas
+                         (Geometrie: Natural Earth, gemeinfrei / public domain)
+
+Permission to use, copy, modify, and/or distribute this software for any purpose
+with or without fee is hereby granted, provided that the above copyright notice
+and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND
+FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
+OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER
+TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
+THIS SOFTWARE.
+
+
+MIT License
+-----------
+flag-icons 7.2.3         Copyright (c) 2013 Panayiotis Lipiridis   https://github.com/lipis/flag-icons
+Passport Index Dataset   Copyright (c) Ilya Ilyankou                https://github.com/ilyankou/passport-index-dataset
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+SIL Open Font License 1.1
+-------------------------
+Lilita One               Copyright (c) 2011 Juan Montoreano, Reserved Font Name "Lilita"
+Fira Sans                Copyright (c) 2012-2015 The Mozilla Foundation and Telefonica S.A.
+
+Vollständige Lizenztexte / full licence texts: lib/fonts/OFL-lilita-one.txt, lib/fonts/OFL-fira-sans.txt

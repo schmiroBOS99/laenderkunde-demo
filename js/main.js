@@ -1,39 +1,61 @@
-// Einstieg: Daten laden, Seiten über den URL-Hash wechseln (#/, #/lernen, #/karte, #/lernstand).
+// Einstieg: Daten laden, Seiten über den URL-Hash wechseln (#/, #/lernen, #/testen, #/karte, #/lernstand, #/leben).
+import { t, sprache, setzeSprache } from './i18n/index.js';
 import { loadData } from './data/load.js';
 import { renderHome } from './ui/home.js';
 import { renderMenu, sessionFromSettings } from './ui/menu.js';
 import { renderGame } from './ui/game.js';
-import { renderMap } from './ui/map.js';
 import { renderProgressPage } from './ui/progress-panel.js';
-import { recordAnswer, reviseAnswer } from './storage/progress.js';
+import { renderLeben } from './ui/leben.js';
+import { recordAnswer, reviseAnswer, setStufe } from './storage/progress.js';
+import { zaehleKarte } from './storage/tagesserie.js';
 import { el } from './ui/dom.js';
 import { icon } from './ui/icons.js';
 import { zeigeAppInfo, setzeDaten } from './ui/info.js';
+import { zeigeTour, tourGesehen } from './ui/tour.js';
 import { merkeVerlauf } from './storage/verlauf.js';
+import { ebene, ebenenVerwerfen, popstateBehandelt } from './ui/zurueck.js';
+import { startNativ } from './native.js';
 
 const root = document.getElementById('app');
+document.title = t('Terra Cognita');
+document.querySelector('.logo-text').textContent = t('Terra Cognita');
 const nav = document.getElementById('nav');
 
 const SEITEN = [
   ['#/lernen', 'Lernen', 'karten'],
-  ['#/karte', 'Weltkarte', 'globus'],
+  ['#/testen', 'Testen', 'testen'],
   ['#/lernstand', 'Lernstand', 'diagramm'],
 ];
 
 nav.replaceChildren(
-  ...SEITEN.map(([href, text, symbol]) => el('a', { href }, icon(symbol), el('span', {}, text))),
-  el('button', { type: 'button', class: 'nav-info', onclick: zeigeAppInfo, 'aria-label': 'Info zur App' },
-    icon('info'), el('span', {}, 'Info')));
+  ...SEITEN.map(([href, text, symbol]) => el('a', { href }, icon(symbol), el('span', {}, t(text)))),
+  el('button', { type: 'button', class: 'nav-info', onclick: zeigeAppInfo, 'aria-label': t('Info zur App') },
+    icon('info'), el('span', {}, t('Info'))),
+  // Sprache umschalten: zeigt die jeweils andere Sprache
+  el('button', { type: 'button', class: 'nav-info nav-sprache', lang: sprache === 'de' ? 'en' : 'de',
+    title: sprache === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten',
+    onclick: () => setzeSprache(sprache === 'de' ? 'en' : 'de') }, sprache === 'de' ? 'EN' : 'DE'));
 
 async function init() {
+  startNativ();
   const data = await loadData();
   setzeDaten(data);
 
+  // Jede beantwortete Karte (nicht die Korrektur) zählt für die Tagesserie.
+  const spielHooks = {
+    onAnswer: (iso3, key, gewusst, geprueft) => { recordAnswer(iso3, key, gewusst, geprueft); zaehleKarte(); },
+    onRevise: reviseAnswer,
+    onStufe: (iso3, key, stufe, korrektur) => {
+      setStufe(iso3, key, stufe, { zaehlen: true, korrektur });
+      if (!korrektur) zaehleKarte();
+    },
+    onMenu: () => go('#/'),
+  };
   const play = (session, kontinente, modus) => {
-    if (session.length === 0) return alert('Keine passenden Karten gefunden.');
+    if (session.length === 0) return alert(t('Keine passenden Karten gefunden.'));
     merkeVerlauf(session.map(s => s.iso3));
-    renderGame(root, data, session,
-      { onAnswer: recordAnswer, onRevise: reviseAnswer, onMenu: () => go('#/') }, kontinente, modus);
+    ebene(() => render());   // „Zurück“ im Spiel führt zur Seite, von der es gestartet wurde
+    renderGame(root, data, session, spielHooks, kontinente, modus);
   };
   const playSettings = overrides => {
     const { session, kontinente, modus } = sessionFromSettings(data, overrides);
@@ -42,21 +64,24 @@ async function init() {
 
   const routes = {
     '#/': () => renderHome(root, data, {
-      onQuick: () => playSettings(),
-      onRepeat: () => playSettings({ lernstand: ['nicht_gewusst'] }),
+      onQuick: art => playSettings({ art }),
+      onRepeat: () => playSettings({ art: 'lernen', lernstand: ['nicht_gewusst'] }),
     }),
-    '#/lernen': () => renderMenu(root, data, { onStart: play }),
-    '#/karte': () => renderMap(root, data).catch(err => {
-      root.textContent = 'Karte konnte nicht geladen werden.';
-      console.error(err);
-    }),
-    '#/lernstand': () => renderProgressPage(root, data, render),
+    '#/lernen': () => renderMenu(root, data, 'lernen', { onStart: play }),
+    '#/testen': () => renderMenu(root, data, 'testen', { onStart: play }),
+    '#/karte': () => renderProgressPage(root, data, 'karte', render),
+    '#/lernstand': () => renderProgressPage(root, data, 'uebersicht', render),
+    '#/leben': () => renderLeben(root, data, spielHooks),
   };
 
+  let gerendert = null;
   function render() {
+    ebenenVerwerfen();
     const hash = routes[location.hash] ? location.hash : '#/';
+    gerendert = location.hash;
+    const navHash = hash === '#/karte' ? '#/lernstand' : hash;   // Weltkarte ist eine Ansicht im Lernstand
     nav.querySelectorAll('a').forEach(a =>
-      a.toggleAttribute('aria-current', a.getAttribute('href') === hash));
+      a.toggleAttribute('aria-current', a.getAttribute('href') === navHash));
     nav.querySelector('[aria-current]')?.setAttribute('aria-current', 'page');
     routes[hash]();
     window.scrollTo(0, 0);
@@ -73,10 +98,15 @@ async function init() {
   });
 
   window.addEventListener('hashchange', render);
+  // Zurück ohne Hash-Wechsel (Eintrag eines Spiels/Dialogs): Ebene schließen bzw. Seite neu zeigen.
+  window.addEventListener('popstate', () => {
+    if (!popstateBehandelt() && location.hash === gerendert) render();
+  });
   render();
+  if (!tourGesehen()) zeigeTour();   // erster Start
 }
 
 init().catch(err => {
-  root.textContent = 'Daten konnten nicht geladen werden.';
+  root.textContent = t('Daten konnten nicht geladen werden.');
   console.error(err);
 });

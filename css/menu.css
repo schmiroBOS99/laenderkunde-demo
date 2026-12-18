@@ -15,20 +15,56 @@
 
 .pills { display: flex; flex-wrap: wrap; gap: 10px; }
 
-.prop-group + .prop-group { margin-top: 16px; }
-.group-toggle {
-  display: block;
-  margin: 0 0 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--muted);
-  font-size: .8rem;
-  font-weight: 900;
-  letter-spacing: .06em;
-  text-transform: uppercase;
+.menu-intro { margin: -12px 0 18px; color: var(--muted); }
+
+/* Kategorien: Gruppen als Kacheln, aufgeklappt über die ganze Breite */
+.gruppen { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.gruppe {
+  border: var(--rand);
+  border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--schatten-klein);
 }
-.group-toggle:hover { color: var(--fg); text-decoration: underline; }
+.gruppe[open] { grid-column: 1 / -1; }
+.gruppe summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.gruppe summary::-webkit-details-marker { display: none; }
+.gruppe-name { flex: 1; font-family: var(--f-titel); font-size: 1.05rem; letter-spacing: .04em; text-transform: uppercase; }
+.gruppe-zahl { color: var(--muted); font-weight: 700; font-size: .9rem; }
+.gruppe-pfeil { width: 18px; height: 18px; transition: transform .15s; }
+.gruppe[open] .gruppe-pfeil { transform: rotate(90deg); }
+/* Kreis zum An-/Abwählen der ganzen Gruppe: leer, halb oder voll in der Gruppenfarbe */
+.gruppe-alle {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--braun);
+  background: var(--card);
+  cursor: pointer;
+}
+.gruppe.teilweise .gruppe-alle { background: linear-gradient(90deg, var(--c) 50%, var(--card) 50%); }
+.gruppe.voll .gruppe-alle { background: var(--c); }
+.gruppe.voll, .gruppe.teilweise { border-color: var(--braun); }
+.gruppe:not(.voll):not(.teilweise) .gruppe-name { color: var(--muted); }
+.gruppe > .pills { padding: 2px 12px 14px; }
+
+/* Weitere Optionen (eingeklappt): Länderauswahl und Lernstand-Filter */
+.weitere > summary { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; cursor: pointer; list-style: none; }
+.weitere > summary::-webkit-details-marker { display: none; }
+.weitere > summary h2 { margin: 0; font-size: 1.2rem; }
+.weitere > summary h2::after { content: ' ▸'; color: var(--muted); }
+.weitere[open] > summary h2::after { content: ' ▾'; }
+.weitere-info { color: var(--muted); font-size: .88rem; font-weight: 700; }
+.weitere h3 { margin: 16px 0 8px; font-size: 1rem; }
 
 .pill { position: relative; }
 .pill input { position: absolute; opacity: 0; pointer-events: none; }
@@ -37,11 +73,11 @@
   align-items: center;
   gap: 7px;
   padding: 8px 14px;
-  border: 2px solid var(--border);
+  border: 2px solid var(--pill-rand);
   border-radius: 999px;
   background: var(--card);
   color: var(--muted);
-  font-weight: 800;
+  font-weight: 700;
   cursor: pointer;
   user-select: none;
   transition: background .1s, transform .08s;
@@ -49,17 +85,17 @@
 .pill-body .icon { color: var(--c-dark); }
 .pill input:checked + .pill-body {
   background: var(--c);
-  border-color: var(--c-dark);
-  color: var(--fg);
-  box-shadow: 0 3px 0 var(--c-dark);
+  border-color: var(--braun);
+  color: var(--c-fg);
+  box-shadow: var(--schatten-klein);
 }
-.pill input:checked + .pill-body .icon { color: var(--fg); }
-/* Dunkelgrün (Gelernt) braucht helle Schrift */
+.pill input:checked + .pill-body .icon { color: var(--c-fg); }
+/* Dunkelgrün (Gefestigt) braucht helle Schrift */
 .pill input[value="gelernt"]:checked + .pill-body { color: #fff; }
 .pill input:focus-visible + .pill-body { outline: 3px solid var(--accent); outline-offset: 2px; }
 .pill-body:active { transform: translateY(2px); }
 
-.anzahl-anzeige { color: var(--muted); font-weight: 800; }
-.menu input[type="range"] { width: 100%; accent-color: var(--blue-dark); height: 28px; }
+.anzahl-anzeige { color: var(--muted); font-weight: 700; }
+.menu input[type="range"] { width: 100%; accent-color: var(--orange); height: 28px; }
 
 .menu .start { margin-top: 8px; }

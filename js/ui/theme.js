@@ -46,15 +46,16 @@ export function gruppiert(properties) {
 
 // Lernstand-Stufen (Reihenfolge von „am besten“ zu „neu“); Farben als --st-<key> in base.css.
 export const STATUS = [
-  ['gelernt', 'Gelernt'],
+  ['gold', 'Gold'],
+  ['gelernt', 'Gefestigt'],
   ['gewusst', 'Gewusst'],
   ['nicht_gewusst', 'Nicht gewusst'],
   ['neu', 'Neu'],
 ];
-export const statusFarbe = key => `--c: var(--st-${key}); --c-dark: var(--st-${key}-dark)`;
+export const statusFarbe = key => `--c: var(--st-${key}); --c-dark: var(--st-${key}-dark); --c-fg: ${{ gelernt: '#fff', neu: 'var(--fg)' }[key] ?? 'var(--tinte)'}`;
 
 // CSS-Variablen für eine Farbe: --c (Fläche) und --c-dark (Kante/Schatten).
-export const farbe = name => `--c: var(--${name}); --c-dark: var(--${name}-dark)`;
+export const farbe = name => `--c: var(--${name}); --c-dark: var(--${name}-dark); --c-fg: var(--tinte)`;
 
 export function propFarbe(prop, index = 0) {
   return farbe(PROP[prop.key] ?? FARBEN[index % FARBEN.length]);

@@ -3,17 +3,18 @@
   justify-content: space-between;
   align-items: center;
   color: var(--muted);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .progress-bar {
   height: 14px;
-  background: var(--border);
+  background: var(--card);
+  border: var(--rand);
   border-radius: 7px;
   margin: 8px 0 20px;
   overflow: hidden;
 }
-.progress-fill { height: 100%; width: 0; background: var(--ok); border-radius: 7px; transition: width .3s; }
+.progress-fill { height: 100%; width: 0; background: var(--orange); border-radius: 7px; transition: width .3s; }
 
 .country { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
 .country h2 { margin: 0; font-size: 2rem; }
@@ -23,20 +24,21 @@
   width: 104px;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  border-radius: 10px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .12), 0 4px 0 rgba(0, 0, 0, .1);
+  border-radius: 8px;
+  border: var(--rand);
+  box-shadow: var(--schatten-klein);
 }
 .flag-fallback {
   background: var(--card);
   display: grid;
   place-items: center;
-  font-weight: 900;
+  font-weight: 700;
   color: var(--muted);
 }
 
 /* Karten: alle gleich groß, Wertung auf der Rückseite → gleichmäßiges Raster ohne Lücken */
 .cards {
-  --karte-h: 210px;
+  --karte-h: 13.125rem;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 22px 16px;
@@ -53,10 +55,10 @@
   top: 6px;
   right: 6px;
   z-index: 2;
-  background: rgba(255, 255, 255, .75);
+  background: var(--info-grund);
   color: var(--c-dark);
 }
-.card > .info-btn:hover { background: #fff; }
+.card > .info-btn:hover { background: var(--card); }
 
 .card-inner {
   position: relative;
@@ -87,7 +89,9 @@
 /* Vorderseite zum Umdrehen (Text) */
 .card-front {
   background: var(--c);
-  box-shadow: 0 6px 0 var(--c-dark);
+  color: var(--c-fg);
+  border: var(--rand);
+  box-shadow: var(--schatten);
   gap: 12px;
 }
 button.card-front { cursor: pointer; }
@@ -99,11 +103,11 @@ button.card-front { cursor: pointer; }
   border-radius: 16px;
   background: var(--card);
   color: var(--c-dark);
-  box-shadow: 0 4px 0 rgba(0, 0, 0, .1);
+  border: var(--rand);
   transform: rotate(-4deg);
 }
 .card-icon .icon { width: 34px; height: 34px; }
-.card-front .card-label { font-size: 1.15rem; font-weight: 900; padding: 0 20px; }
+.card-front .card-label { font-size: 1.3rem; font-family: var(--f-titel); font-weight: 400; padding: 0 20px; }
 
 /* Vorderseite zum Schätzen: Titel, Eingabe mit Einheit und Pfeil, eine Hinweiszeile, „Weiß nicht“ */
 .schaetz-front { gap: 8px; padding: 14px 14px 10px; }
@@ -112,7 +116,7 @@ button.card-front { cursor: pointer; }
   align-items: center;
   gap: 6px;
   padding: 0 26px;
-  font-weight: 900;
+  font-weight: 700;
   font-size: 1.05rem;
   line-height: 1.2;
 }
@@ -121,8 +125,8 @@ button.card-front { cursor: pointer; }
   align-items: center;
   width: 100%;
   background: var(--card);
-  border-radius: 14px;
-  box-shadow: inset 0 2px 0 rgba(0, 0, 0, .08);
+  border-radius: 12px;
+  border: var(--rand);
 }
 .schaetz-zeile:focus-within { outline: 3px solid var(--c-dark); }
 .schaetz-input {
@@ -133,7 +137,7 @@ button.card-front { cursor: pointer; }
   background: none;
   color: var(--fg);
   font-size: 1.3rem;
-  font-weight: 900;
+  font-weight: 700;
   text-align: right;
 }
 .schaetz-input:focus { outline: none; }
@@ -142,7 +146,7 @@ button.card-front { cursor: pointer; }
   padding-right: 6px;
   color: var(--muted);
   font-size: .85rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1.1;
   text-align: left;
 }
@@ -160,10 +164,10 @@ button.card-front { cursor: pointer; }
 }
 .schaetz-ok .icon { stroke-width: 2.8; }
 .schaetz-ok:disabled { opacity: .4; }
-.schaetz-vorschau { min-height: 1.1em; font-size: .82rem; font-weight: 800; }
+.schaetz-vorschau { min-height: 1.1em; font-size: .82rem; font-weight: 700; }
 .schaetz-vorschau.fehler { color: var(--bad-dark); }
 .schaetz-hinweis { font-size: .78rem; font-weight: 700; line-height: 1.25; opacity: .8; }
-.schaetz-toleranz { font-size: .82rem; font-weight: 900; line-height: 1.2; }
+.schaetz-toleranz { font-size: .82rem; font-weight: 700; line-height: 1.2; }
 .schaetz-weiss-nicht {
   margin-top: auto;
   padding: 2px 6px;
@@ -171,7 +175,7 @@ button.card-front { cursor: pointer; }
   background: none;
   color: var(--fg);
   font-size: .85rem;
-  font-weight: 800;
+  font-weight: 700;
   text-decoration: underline;
   opacity: .75;
 }
@@ -180,10 +184,10 @@ button.card-front { cursor: pointer; }
 /* Rückseite: Wert, ggf. Schätzung, Rang, unten die Wertung */
 .card-back {
   transform: rotateY(180deg);
-  background: var(--card);
-  border: 3px solid var(--c);
-  box-shadow: 0 6px 0 var(--c-dark);
-  padding: 10px 10px 10px;
+  background: linear-gradient(var(--c) 0 0) top / 100% 10px no-repeat, var(--card);
+  border: var(--rand);
+  box-shadow: var(--schatten);
+  padding: 16px 10px 10px;
 }
 .card-back .card-label {
   padding: 0 24px;   /* Platz für den Info-Knopf */
@@ -194,7 +198,7 @@ button.card-front { cursor: pointer; }
   gap: 5px;
   font-size: .85rem;
   color: var(--muted);
-  font-weight: 800;
+  font-weight: 700;
 }
 .card-back .card-label .icon { color: var(--c-dark); width: 1.1em; height: 1.1em; flex: none; }
 .card-mitte {
@@ -207,24 +211,56 @@ button.card-front { cursor: pointer; }
   width: 100%;
   min-height: 0;
 }
-.card-value { font-size: 1.3rem; font-weight: 900; line-height: 1.2; }
-.card-value.long { font-size: 1rem; }
-.card-schaetzung { font-size: .8rem; font-weight: 800; color: var(--muted); }
+.card-value { font-size: 1.5rem; font-family: var(--f-titel); font-weight: 400; line-height: 1.15; }
+.card-value.long { font-size: 1.15rem; }
+.card-schaetzung { font-size: .8rem; font-weight: 700; color: var(--muted); }
 .card-schaetzung:empty { display: none; }
-.card-rank { font-size: .92rem; font-weight: 800; }
+.card-rank { font-size: .92rem; font-weight: 700; }
 
 .card-wertung { display: flex; gap: 8px; width: 100%; margin-top: auto; }
-.card-wertung .btn { flex: 1; gap: 4px; padding: 7px 6px; font-size: .9rem; box-shadow: 0 4px 0 var(--c-dark); }
-.card-wertung .btn-ok { --c-dark: var(--ok-dark); }
-.card-wertung .btn-bad { --c-dark: var(--bad-dark); }
+.card-wertung .btn { flex: 1; gap: 4px; padding: 7px 6px; font-size: .95rem; box-shadow: var(--schatten-klein); }
 .card-wertung .icon { stroke-width: 3; }
 /* Nach der Wertung bleibt die andere Wahl blass, aber klickbar (Wertung ändern). */
-.answered .card-wertung .btn { opacity: .3; box-shadow: none; transform: translateY(3px); }
+.answered .card-wertung .btn { opacity: .3; box-shadow: none; transform: translate(2px, 2px); }
 .answered .card-wertung .btn:hover { opacity: .6; }
 .answered.is-gewusst .btn-gewusst, .answered.is-nicht-gewusst .btn-nicht { opacity: 1; }
 
-.is-gewusst .card-back { border-color: var(--ok); box-shadow: 0 6px 0 var(--ok-dark); }
-.is-nicht-gewusst .card-back { border-color: var(--bad); box-shadow: 0 6px 0 var(--bad-dark); }
+.is-gewusst .card-back { border-color: var(--ok-dark); box-shadow: 3px 3px 0 var(--ok-dark); }
+.is-nicht-gewusst .card-back { border-color: var(--bad-dark); box-shadow: 3px 3px 0 var(--bad-dark); }
+
+/* Lernen: 4 Stufenknöpfe (2 × 2), Karte etwas höher */
+.cards:has(.card-lernen) { --karte-h: 14.75rem; }
+.card-stufen { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; margin-top: auto; }
+.stufe-btn {
+  padding: 5px 4px;
+  font-size: .82rem;
+  background: var(--c);
+  box-shadow: var(--schatten-klein);
+}
+.stufe-btn[style*="st-gelernt"] { --c-fg: #fff; }
+.answered .stufe-btn { opacity: .35; box-shadow: none; transform: translate(2px, 2px); }
+.answered .stufe-btn:hover { opacity: .65; }
+.answered .stufe-btn.gewaehlt { opacity: 1; box-shadow: var(--schatten-klein); transform: none; outline: 2px solid var(--braun); outline-offset: 1px; }
+.card-bisher { font-size: .75rem; color: var(--muted); font-weight: 700; }
+.card-wertung.leer { display: none; }
+
+/* Stichprobe einer selbst eingestuften Gold-Karte */
+.card-stichprobe {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  z-index: 2;
+  padding: 1px 8px;
+  border-radius: 8px;
+  background: var(--st-gold);
+  border: var(--rand);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.flipped .card-stichprobe { display: none; }
+
+/* Texteingabe im Test: linksbündig, normale Schrift */
+.text-input { text-align: left; font-size: 1.1rem; }
 
 /* Schmale Karten: Wertungsknöpfe nur mit Symbol */
 @container (max-width: 280px) {
@@ -242,17 +278,78 @@ button.card-front { cursor: pointer; }
   margin-bottom: 20px;
   border-radius: var(--radius-lg);
   background: var(--c);
-  box-shadow: 0 6px 0 var(--c-dark);
+  border: var(--rand);
+  box-shadow: var(--schatten);
 }
-.score-pct { font-size: 3.5rem; font-weight: 900; line-height: 1; }
-.score-text { font-size: 1.2rem; font-weight: 800; }
+.score-pct { font-size: 3.5rem; font-family: var(--f-titel); font-weight: 400; line-height: 1; }
+.score-text { font-size: 1.2rem; font-weight: 700; }
 .summary .panel h2 { margin: 0 0 8px; font-size: 1.2rem; }
 .summary-list { padding-left: 20px; margin: 0; }
 .summary-list li { margin-bottom: 6px; }
 .summary-actions { display: grid; gap: 14px; margin-top: 8px; }
 
 @media (max-width: 480px) {
-  .cards { grid-template-columns: 1fr; gap: 18px; --karte-h: 196px; }
+  .cards { grid-template-columns: 1fr; gap: 18px; --karte-h: 12.25rem; }
   .flag { width: 76px; }
   .country h2 { font-size: 1.5rem; }
 }
+
+/* 3 Leben */
+.leben h1 { margin: 0 0 8px; font-size: 2rem; }
+.leben-intro { color: var(--muted); margin: 0 0 14px; }
+.leben-abfrage { margin-bottom: 18px; }
+.leben-gruppe h2 { margin: 0 0 10px; font-size: 1rem; text-transform: uppercase; color: var(--orange-dark); }
+.leben-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.leben-kat { justify-content: flex-start; gap: 8px; padding: 8px 10px; background: var(--card); color: var(--fg); text-align: left; }
+.leben-kat .icon { color: var(--c-dark); flex: none; }
+.leben-kat span { flex: 1; }
+.leben-kat small { color: var(--muted); font-weight: 700; white-space: nowrap; }
+.leben-kopf { gap: 12px; flex-wrap: wrap; }
+.herzen { display: flex; gap: 2px; font-size: 1.6rem; line-height: 1; color: var(--bad); }
+.herz.leer { color: var(--border); }
+.cards-eins { grid-template-columns: minmax(0, 420px); justify-content: center; }
+
+/* Vorlese-Knöpfe (nur sichtbar, wenn eine Gerätestimme vorhanden ist) */
+.sprech-leiste { display: flex; gap: 6px; align-items: center; }
+.sprech-leiste:not(:has(.sprech-btn:not([hidden]))) { display: none; }
+.sprech-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px;
+  border: 2px solid var(--braun);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--c-dark, var(--fg));
+  font: inherit;
+  font-size: .72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sprech-btn[hidden] { display: none; }
+.sprech-btn .icon { width: 16px; height: 16px; }
+.sprech-btn:hover { background: var(--c, var(--border)); }
+.sprech-btn:active { transform: translate(1px, 1px); }
+.country .sprech-leiste .sprech-btn { padding: 5px 9px; font-size: .8rem; }
+.country .sprech-leiste .sprech-btn .icon { width: 20px; height: 20px; }
+.card-label .sprech-leiste { gap: 3px; margin-left: 3px; }
+.card-label .sprech-btn { padding: 0 5px; font-size: .65rem; }
+.card-label .sprech-btn .icon { width: 14px; height: 14px; }
+
+.gebiet-marke { padding: 1px 8px; border: 2px solid var(--braun); border-radius: 8px; background: var(--border); font-size: .8rem; font-weight: 700; }
+
+/* Länderumriss als flache Fläche hinter dem Karteninhalt (--umriss aus umriss.js) */
+.card-face { isolation: isolate; }
+.mit-umriss .card-face::before {
+  content: '';
+  position: absolute;
+  inset: 26px 14px 14px;
+  z-index: -1;
+  background: var(--c, var(--braun));
+  opacity: .22;
+  -webkit-mask: var(--umriss) center / contain no-repeat;
+  mask: var(--umriss) center / contain no-repeat;
+  pointer-events: none;
+}
+.mit-umriss .card-front::before { background: var(--braun); opacity: .12; }
+.mit-umriss .card-back::before { opacity: .45; }

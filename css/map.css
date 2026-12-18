@@ -9,21 +9,22 @@
 
 .map-select {
   padding: 10px 14px;
-  border: 0;
+  border: var(--rand);
   border-radius: var(--radius);
   background: var(--card);
   color: var(--fg);
-  font-weight: 800;
-  box-shadow: 0 4px 0 var(--border);
+  font-weight: 700;
+  box-shadow: var(--schatten-klein);
   max-width: 60%;
   cursor: pointer;
 }
 
 .map-wrap {
   position: relative;
-  background: #cfe7f7;
+  background: var(--meer);
+  border: var(--rand);
   border-radius: var(--radius-lg);
-  box-shadow: 0 6px 0 var(--blue-dark);
+  box-shadow: var(--schatten);
   overflow: hidden;
 }
 
@@ -31,15 +32,15 @@
 .map-svg:active { cursor: grabbing; }
 
 .land {
-  stroke: #ffffff;
+  stroke: rgba(91, 53, 17, .55);
   stroke-width: .5;
   vector-effect: non-scaling-stroke;
 }
 .land:hover { stroke: var(--fg); stroke-width: 1.5; }
-.punkt { stroke: #ffffff; stroke-width: 1; }
+.punkt { stroke: var(--braun); stroke-width: 1; }
 
-.s-kein_wert { fill: #c9c2b8; background: #c9c2b8; }
-.s-keine_daten { fill: #f1ece5; background: #f1ece5; }
+.s-kein_wert { fill: var(--kein-wert); background: var(--kein-wert); color: var(--fg); }
+.s-keine_daten { fill: var(--keine-daten); background: var(--keine-daten); color: var(--fg); }
 
 .map-legend {
   display: flex;
@@ -59,13 +60,14 @@
   max-width: 240px;
   padding: 8px 10px;
   background: var(--card);
-  border: 1px solid var(--border);
+  border: var(--rand);
   border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+  box-shadow: var(--schatten-klein);
   font-size: .9rem;
 }
-.tip-status { margin-top: 4px; padding: 1px 6px; border-radius: 4px; display: inline-block; color: #fff; font-size: .8rem; }
-.tip-status.s-keine_daten, .tip-status.s-kein_wert, .tip-status.s-neu, .tip-status.s-gewusst { color: var(--fg); }
+.tip-status { margin-top: 4px; padding: 1px 6px; border-radius: 4px; display: inline-block; color: var(--tinte); font-size: .8rem; }
+.tip-status.s-keine_daten, .tip-status.s-kein_wert, .tip-status.s-neu { color: var(--fg); }
+.tip-status.s-gelernt { color: #fff; }
 
 .map-hint { color: var(--muted); font-size: .85rem; margin: 4px 0 0; }
 
@@ -73,4 +75,20 @@
 .map-controls { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex: 1 1 240px; min-width: 0; }
 .map-controls .map-select { max-width: 100%; min-width: 0; }
 .map-erklaerung { margin: 14px 0 0; }
-.map-erklaerung strong { font-weight: 900; }
+.map-erklaerung strong { font-weight: 700; }
+
+/* Länder-Dialog: alle Karten eines Landes mit Stufenwahl */
+.dialog-head h2 .flag { width: 48px; margin-right: 8px; box-shadow: none; }
+.land-hinweis { color: var(--muted); font-size: .88rem; }
+.dialog-body ul.land-liste { list-style: none; padding: 0; display: grid; gap: 6px; }
+.land-zeile { display: grid; grid-template-columns: 1fr 1.3fr auto; align-items: center; gap: 8px; padding: 4px 0 4px 10px; border-left: 6px solid var(--st-neu); }
+.land-zeile.s-rand-nicht_gewusst { border-left-color: var(--st-nicht_gewusst); }
+.land-zeile.s-rand-gewusst { border-left-color: var(--st-gewusst); }
+.land-zeile.s-rand-gelernt { border-left-color: var(--st-gelernt); }
+.land-zeile.s-rand-gold { border-left-color: var(--st-gold); }
+.land-name { font-weight: 700; }
+.land-wert { font-size: .9rem; }
+.land-ok { color: var(--ok-dark); font-weight: 700; }
+.land-stufe { font: inherit; font-size: .85rem; padding: 3px 4px; border: 2px solid var(--braun); border-radius: 8px; background: var(--card); color: var(--fg); }
+@media (max-width: 480px) { .land-zeile { grid-template-columns: 1fr auto; } .land-wert { grid-column: 1 / -1; grid-row: 2; } }
+.map-head { justify-content: flex-start; }
