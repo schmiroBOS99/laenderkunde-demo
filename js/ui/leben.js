@@ -3,6 +3,7 @@
 import { t, LOCALE } from '../i18n/index.js';
 import { loadSettings, saveSettings, laenderErlaubt } from '../storage/settings.js';
 import { loadRekorde, rekordKey, meldeErgebnis } from '../storage/rekorde.js';
+import { spiele } from './toene.js';
 import { karte, landKopf, rankScope } from './game.js';
 import { setzeUmriss } from './umriss.js';
 import { el } from './dom.js';
@@ -86,6 +87,7 @@ function spiel(root, data, prop, abfrage, hooks) {
       onAntwort: ({ gewusst }) => {
         hooks.onAnswer?.(country.iso3, prop.key, gewusst, true);
         if (gewusst) punkte += 1; else leben -= 1;
+        spiele(gewusst ? 'gewusst' : 'herz');
         zeigeKopf();
         weiter.textContent = leben > 0 ? t('Weiter') : t('Ergebnis');
         weiter.disabled = false;
@@ -103,6 +105,7 @@ function spiel(root, data, prop, abfrage, hooks) {
 
   function ende() {
     const neu = meldeErgebnis(prop.key, abfrage, punkte);
+    if (neu) spiele('rekord');
     root.replaceChildren(el('section', { class: 'summary page-narrow' },
       el('h1', {}, t('3 Leben: {kategorie}', { kategorie: prop.label })),
       el('div', { class: 'summary-score', style: farbe(neu ? 'yellow' : 'blue') },

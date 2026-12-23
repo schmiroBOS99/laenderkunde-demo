@@ -27,7 +27,7 @@
   font-size: .95rem;
 }
 .tour-stufe::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 2px solid var(--braun); }
-.tour-text { margin: 0 auto; max-width: 42ch; font-size: 1.05rem; line-height: 1.5; min-height: 6.5em; }
+.tour-text { margin: 0 auto; max-width: 42ch; font-size: 1.05rem; line-height: 1.5; min-height: 7.5em; display: flex; align-items: center; justify-content: center; }
 .tour-punkte { display: flex; justify-content: center; gap: 4px; }
 .tour-punkt {
   position: relative;
@@ -48,3 +48,4 @@
 .tour-knoepfe .btn:last-child { min-width: 9em; }
 .tour-knoepfe .btn:last-child .icon { width: 20px; height: 20px; }
 @media (pointer: coarse) { .tour-punkt::after { inset: -14px; } }
+@media (max-width: 480px) { .tour-text { min-height: 11em; } }

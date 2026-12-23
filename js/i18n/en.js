@@ -354,7 +354,7 @@ export default {
   "Beantwortete Karten pro Tag für die Tagesserie": "Cards answered per day for your streak",
   "Exportieren, importieren oder zurücksetzen": "Export, import or reset",
   "Hilfe": "Help",
-  "Die wichtigsten Funktionen in acht Schritten": "The main features in eight steps",
+  "Die wichtigsten Funktionen in zehn Schritten": "The main features in ten steps",
   "So funktioniert’s": "How it works",
   "Lernen, Stufen, Ränge, Abzeichen und mehr": "Learning, levels, ranks, badges and more",
   "Kategorien erklärt": "Categories explained",
@@ -389,4 +389,33 @@ export default {
   "Land antippen, um alle Antworten zu sehen, dich zu prüfen und die Stufe direkt einzustellen. Zählt nicht für die Tagesserie.": "Tap a country to see all answers, test yourself and set the level directly. Doesn’t count towards your daily streak.",
   "Unter „Länder“ öffnest du jedes Land mit allen Karten. In der Ansicht „Üben“ sind die Antworten abgedeckt und werden durch Antippen aufgedeckt. Eine Zeile antippen klappt die Stufen zum direkten Einstellen auf. Das zählt nicht für die Tagesserie.": "Under “Countries” you open any country with all its cards. In “Practise” view the answers are covered and revealed by tapping. Tapping a row opens the levels so you can set them directly. This doesn’t count towards your daily streak.",
   "noch {n}× bis {stufe}": "{n} more to {stufe}",
+  // Tour (Stand Dez. 2026)
+  'Terra Cognita ist der strukturierte Weg zu echtem Länderwissen: 197 Staaten, 33 Kategorien – von der Hauptstadt bis zur Lebenserwartung. Du lernst Schritt für Schritt und siehst jederzeit, wie viel der Welt du schon kennst.':
+    'Terra Cognita is the structured way to real knowledge of the world: 197 countries, 33 categories – from capitals to life expectancy. You learn step by step and always see how much of the world you already know.',
+  'Lernen starten': 'Start learning',
+  'Karte umdrehen': 'Flip the card',
+  'Unter „Lernen“ wählst du Kategorien, Kontinente und die Anzahl der Länder. „Jetzt lernen“ auf der Startseite startet sofort mit deinen letzten Einstellungen. Länder, die du lange nicht hattest, kommen zuerst dran.':
+    'Under “Learn” you choose categories, continents and the number of countries. “Start learning” on the home page starts right away with your last settings. Countries you haven’t had for a while come first.',
+  'Überlege dir die Antwort und tippe die Karte an. Die Rückseite zeigt die Lösung und bei Zahlen den Rang des Landes. Dann sagst du ehrlich: Gewusst oder Nicht gewusst.':
+    'Think of the answer, then tap the card. The back shows the solution and, for numbers, the country’s rank. Then say honestly: knew it or didn’t know.',
+  'Das ⓘ erklärt jede Kategorie: was gemessen wird und wer Platz 1 ist. Tippst du auf der Rückseite Hauptstadt, Berg oder Fluss an, öffnet sich eine Infokarte mit Foto, Lage und echter Aussprache.':
+    'The ⓘ explains each category: what is measured and who ranks first. Tap the capital, mountain or river on the back to open an info card with a photo, location and real pronunciation.',
+  'Jede Karte hat eine Stufe. Mit richtigen Antworten steigt sie: {gelernt}-mal in Folge = Gefestigt, {gold}-mal = Verankert. Eine falsche Antwort macht sie wieder rot – nur Verankertes bleibt. So übst du genau das, was noch nicht sitzt.':
+    'Every card has a level. Correct answers raise it: {gelernt} in a row = Solid, {gold} = Anchored. A wrong answer turns it red again – only Anchored cards stay. So you practise exactly what you don’t know yet.',
+  'Unter „Länder“ öffnest du jedes Land mit allen Karten. In der Ansicht „Üben“ sind die Antworten abgedeckt: aufdecken, dich prüfen und die Stufe direkt einstellen – ideal, um vorhandenes Wissen schnell einzuordnen.':
+    'Under “Countries” you open any country with all its cards. In “Practise” view the answers are covered: reveal them, check yourself and set the level directly – ideal for quickly sorting what you already know.',
+  'Die Herausforderung zwischendurch: eine Kategorie, Land für Land, bis du dreimal falsch liegst. Zahlen schätzt du – richtig ist alles innerhalb der Toleranz. Dein Rekord wird je Kategorie gespeichert.':
+    'A challenge in between: one category, country by country, until you’re wrong three times. You estimate numbers – anything within the tolerance counts. Your record is saved for each category.',
+  'Dein Wissen im Überblick': 'Know what you know',
+  'Unter „Lernstand“ siehst du Fortschritt und Rang je Kategorie – vom Entdecker bis zum Großmeister. Die Weltkarte färbt jedes Land nach deiner Lernstufe: So erkennst du sofort, wo deine Lücken liegen.':
+    'Under “Progress” you see your progress and rank for each category – from Explorer to Grandmaster. The world map colours every country by your level, so you instantly see where your gaps are.',
+  'Abzeichen sammeln': 'Collect badges',
+  'Kennst du alle Steckbrief-Karten eines Landes, bekommst du sein Abzeichen – in Grün, Dunkelgrün und Gold. Jedes Abzeichen ist eine Sammelkarte als Briefmarke. Sammle die ganze Welt!':
+    'Know all the profile cards of a country and you earn its badge – in green, dark green and gold. Every badge is a collectible stamp. Collect the whole world!',
+  'Dein Lernstand bleibt nur auf diesem Gerät. Unter „Lernstand“ oder in den Einstellungen kannst du ihn exportieren und auf einem anderen Gerät wieder importieren.':
+    'Your progress stays on this device only. Under “Progress” or in the settings you can export it and import it on another device.',
+  'Töne': 'Sounds',
+  'An': 'On',
+  'Aus': 'Off',
+  'Kurze Klänge beim Lernen und für Erfolge': 'Short sounds while learning and for achievements',
 };

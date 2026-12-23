@@ -2,7 +2,7 @@
 // Platzhalter in [eckigen Klammern] vor der Veröffentlichung ersetzen (Prüfung: platzhalterOffen()).
 // Anschrift: ladungsfähig, z. B. c/o-Adresse eines Impressum-Service statt der Wohnadresse.
 export const ANBIETER = {
-  name: 'Maro Rodrigues',
+  name: 'Maro Schmitt Rodrigues',
   anschrift: [],   // TODO vor dem offiziellen Launch: ladungsfähige Anschrift (Straße, PLZ Ort)
   land: { de: 'Deutschland', en: 'Germany' },
   email: 'contact.terracognita.geo@gmail.com',

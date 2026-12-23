@@ -5,6 +5,7 @@ import { icon } from './icons.js';
 import { farbe } from './theme.js';
 import { oeffne, darstellung, zeigeAnleitung, zeigeAlleEigenschaften } from './info.js';
 import { zeigeTour } from './tour.js';
+import { toeneAn, setzeToene, spiele } from './toene.js';
 import { zeigeRechtliches } from './rechtliches.js';
 import { sicherung } from './progress-panel.js';
 import { tagesstand, setzeZiel, ZIELE } from '../storage/tagesserie.js';
@@ -35,6 +36,14 @@ function sprachwahl() {
     wahl('de', 'Deutsch'), wahl('en', 'English'));
 }
 
+function toenewahl() {
+  const wahl = (an, text) => el('label', { class: 'pill', style: farbe('teal') },
+    el('input', { type: 'radio', name: 'toene', checked: toeneAn() === an,
+      onchange: () => { setzeToene(an); spiele('gewusst'); } }),
+    el('span', { class: 'pill-body' }, t(text)));
+  return el('div', { class: 'pills', role: 'radiogroup', 'aria-label': t('Töne') }, wahl(true, 'An'), wahl(false, 'Aus'));
+}
+
 function zielwahl() {
   const ziel = el('select', { class: 'einst-select', 'aria-label': t('Tagesziel'),
     onchange: () => setzeZiel(Number(ziel.value)) },
@@ -53,13 +62,14 @@ export function renderEinstellungen(root, data, onChange) {
     el('h1', {}, t('Einstellungen')),
     bereich(t('Darstellung'),
       zeile('design', 'purple', t('Design'), '', darstellung()),
-      zeile('sprache', 'blue', t('Sprache'), '', sprachwahl())),
+      zeile('sprache', 'blue', t('Sprache'), '', sprachwahl()),
+      zeile('lautsprecher', 'teal', t('Töne'), t('Kurze Klänge beim Lernen und für Erfolge'), toenewahl())),
     bereich(t('Lernen'),
       zeile('flamme', 'orange', t('Tagesziel'), t('Beantwortete Karten pro Tag für die Tagesserie'), zielwahl()),
       knopf('export', 'green', t('Lernstand sichern'), t('Exportieren, importieren oder zurücksetzen'),
         () => oeffne([t('Lernstand sichern')], ...sicherung(onChange)))),
     bereich(t('Hilfe'),
-      knopf('pfeil', 'yellow', t('Tour starten'), t('Die wichtigsten Funktionen in acht Schritten'), zeigeTour),
+      knopf('pfeil', 'yellow', t('Tour starten'), t('Die wichtigsten Funktionen in zehn Schritten'), zeigeTour),
       knopf('info', 'teal', t('So funktioniert’s'), t('Lernen, Stufen, Ränge, Abzeichen und mehr'), anleitung),
       knopf('karten', 'pink', t('Kategorien erklärt'), t('Was jede Kategorie misst und woher die Daten stammen'),
         () => zeigeAlleEigenschaften(data.properties))),

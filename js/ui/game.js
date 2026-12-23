@@ -9,6 +9,8 @@ import { pruefeText } from '../data/textpruefung.js';
 import { renderSummary } from './summary.js';
 import { ABZEICHEN, abzeichenVon } from '../data/abzeichen.js';
 import { zeigeFreischaltung } from './sammelkarte.js';
+import { spiele } from './toene.js';
+import { tagesstand } from '../storage/tagesserie.js';
 import { infoButton } from './info.js';
 import { wertFormular, rangFormular, textFormular } from './schaetzkarte.js';
 import { setzeUmriss } from './umriss.js';
@@ -148,7 +150,7 @@ export function karte(country, prop, index, ctx, opt) {
     box.eingabe = f.input;
   } else {
     front = el('button', { type: 'button', class: 'card-face card-front', 'aria-label': t('{kategorie} aufdecken', { kategorie: prop.label }),
-      onclick: () => box.classList.add('flipped') },
+      onclick: () => { box.classList.add('flipped'); spiele('umdrehen'); } },
       el('span', { class: 'card-icon' }, icon(prop.key)),
       el('div', { class: 'card-label' }, prop.label));
     // Rückseite antippen dreht zurück (außer auf den Knöpfen)
@@ -213,14 +215,20 @@ export function renderGame(root, data, session, hooks, kontinente = null, modus 
       stichprobe: stichproben.includes(key),
       onAntwort: ({ gewusst, korrektur, geprueft, stufe }) => {
         if (korrektur) {
+          spiele(gewusst ? 'gewusst' : 'nicht_gewusst');
           results.find(r => r.iso3 === iso3 && r.key === key).gewusst = gewusst;
           if (stufe) hooks.onStufe?.(iso3, key, stufe, true);
           else hooks.onRevise?.(iso3, key, gewusst);
           return;
         }
         results.push({ iso3, key, gewusst });
+        const vorStufe = statusOf(progress, iso3, key), zielVorher = tagesstand().erreicht;
         if (stufe) hooks.onStufe?.(iso3, key, stufe, false);
         else hooks.onAnswer?.(iso3, key, gewusst, geprueft);
+        const neuStufe = statusOf(loadProgress(), iso3, key);
+        spiele(!gewusst ? 'nicht_gewusst' : neuStufe === 'gold' && vorStufe !== 'gold' ? 'verankert'
+          : neuStufe === 'gelernt' && vorStufe !== 'gelernt' ? 'gefestigt' : 'gewusst');
+        if (!zielVorher && tagesstand().erreicht) spiele('tagesziel', 0.5);
         setBar();
         offen -= 1;
         if (offen === 0) weiter.disabled = false;

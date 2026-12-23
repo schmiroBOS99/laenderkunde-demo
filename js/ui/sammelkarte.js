@@ -8,6 +8,7 @@ import { umrissTeile } from './umriss.js';
 import { el } from './dom.js';
 import { icon } from './icons.js';
 import { oeffne } from './info.js';
+import { spiele } from './toene.js';
 import { ebene } from './zurueck.js';
 
 // Länder mit weit entfernten Gebieten, die als Kästchen erscheinen (sonst nur das Kerngebiet)
@@ -149,6 +150,7 @@ export function zeigeFreischaltung(data, liste) {
     weiter);
   document.body.append(buehne);
   requestAnimationFrame(() => buehne.classList.add('an'));
+  spiele('abzeichen', 0.45);
   setTimeout(() => konfetti(buehne, k), 1350);
   let zu = false;
   const schliessen = () => {
