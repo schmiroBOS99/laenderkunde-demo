@@ -20,11 +20,18 @@
   <link rel="stylesheet" href="css/map.css">
   <link rel="stylesheet" href="css/tour.css">
   <link rel="stylesheet" href="css/rechtliches.css">
+  <link rel="stylesheet" href="css/infokarte.css">
+  <link rel="stylesheet" href="css/abzeichen.css">
+  <link rel="stylesheet" href="css/sammelkarte.css">
+  <link rel="stylesheet" href="css/laender.css">
+  <link rel="stylesheet" href="css/einstellungen.css">
   <script src="lib/d3.min.js"></script>
   <script src="lib/topojson-client.min.js"></script>
   <script type="module" src="js/main.js"></script>
 </head>
 <body>
+  <!-- Gold-Verlauf für SVG-Flächen (Sammelkarten) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="bm-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc83"/><stop offset=".4" stop-color="#d4a12a"/><stop offset=".58" stop-color="#f3d06a"/><stop offset="1" stop-color="#a8770f"/></linearGradient></defs></svg>
   <header class="topbar">
     <a class="logo" href="#/">
       <span class="logo-mark" aria-hidden="true"></span>

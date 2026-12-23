@@ -309,7 +309,7 @@ button.card-front { cursor: pointer; }
 .herz.leer { color: var(--border); }
 .cards-eins { grid-template-columns: minmax(0, 420px); justify-content: center; }
 
-/* Vorlese-Knöpfe (nur sichtbar, wenn eine Gerätestimme vorhanden ist) */
+/* Aussprache-Knöpfe (Aufnahmen, js/ui/aussprache.js) */
 .sprech-leiste { display: flex; gap: 6px; align-items: center; }
 .sprech-leiste:not(:has(.sprech-btn:not([hidden]))) { display: none; }
 .sprech-btn {
@@ -330,11 +330,6 @@ button.card-front { cursor: pointer; }
 .sprech-btn .icon { width: 16px; height: 16px; }
 .sprech-btn:hover { background: var(--c, var(--border)); }
 .sprech-btn:active { transform: translate(1px, 1px); }
-.country .sprech-leiste .sprech-btn { padding: 5px 9px; font-size: .8rem; }
-.country .sprech-leiste .sprech-btn .icon { width: 20px; height: 20px; }
-.card-label .sprech-leiste { gap: 3px; margin-left: 3px; }
-.card-label .sprech-btn { padding: 0 5px; font-size: .65rem; }
-.card-label .sprech-btn .icon { width: 14px; height: 14px; }
 
 .gebiet-marke { padding: 1px 8px; border: 2px solid var(--braun); border-radius: 8px; background: var(--border); font-size: .8rem; font-weight: 700; }
 

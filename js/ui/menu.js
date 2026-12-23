@@ -119,8 +119,8 @@ export function renderMenu(root, data, art, hooks) {
   const form = el('form', { class: 'menu page-narrow' + (testen ? ' ist-testen' : '') },
     el('h1', {}, testen ? t('Testen') : t('Lernen')),
     el('p', { class: 'menu-intro' }, testen
-      ? t('Du tippst die Antworten ein, die App prüft sie. Nur getestete Karten gelten als bestätigt; selbst eingestufte Gold-Karten kommen ab und zu als Stichprobe.')
-      : t('Karte umdrehen und selbst einstufen: Nicht gewusst, Gewusst, Gefestigt oder Gold.')),
+      ? t('Du tippst die Antworten ein, die App prüft sie. Nur getestete Karten gelten als bestätigt; selbst als verankert eingestufte Karten kommen ab und zu als Stichprobe.')
+      : t('Karte umdrehen und sagen, ob du es gewusst hast.')),
     propPanel(data.properties, selectedProps(s, data.properties)),
     ...(testen ? [el('fieldset', { class: 'panel' },
       el('div', { class: 'panel-head' }, el('h2', {}, t('Bei Zahlen'))),

@@ -1,0 +1,67 @@
+/* Infokarte (js/ui/infokarte.js): große Karteikarte über dem Lernbildschirm. Farbe der Kategorie über --c. */
+.ort-link {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0 2px;
+  cursor: pointer;
+  text-decoration: underline dotted var(--c-dark);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.ort-link:hover { text-decoration-style: solid; }
+
+.infokarte {
+  width: min(440px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  border-top: 14px solid var(--c);
+}
+.dunkel .infokarte { --braun: #3a2410; }
+.ik-zu {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: var(--card);
+}
+.ik-bild { margin: 0; position: relative; }
+.ik-bild img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--c); }
+.ik-bild figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 10px 4px;
+  font-size: .68rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, .55));
+}
+.ik-bild figcaption a { color: #fff; text-decoration: none; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ik-bild.leer {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 5 / 2;
+  background: var(--c);
+  color: var(--tinte);
+}
+.ik-bild.leer .icon { width: 64px; height: 64px; }
+.ik-inhalt { padding: 14px 20px 20px; }
+.ik-art { display: flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 700; color: var(--muted); }
+.ik-art .icon { width: 18px; height: 18px; color: var(--c-dark); }
+.ik-titel { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+.ik-titel h2 { margin: 0; font-size: 1.9rem; line-height: 1.1; }
+.ik-karte svg { display: block; width: 100%; height: auto; border: var(--rand); border-radius: var(--radius); margin-bottom: 14px; }
+.ik-meer { fill: var(--meer); }
+.ik-nachbar { fill: var(--card); stroke: var(--muted); stroke-width: .5; opacity: .7; }
+.ik-land { fill: var(--c); stroke: var(--braun); stroke-width: 1.2; }
+.ik-fluss { fill: none; stroke: var(--blue-dark); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.ik-karte-quelle { margin: -10px 0 12px; font-size: .68rem; color: var(--muted); text-align: right; }
+.ik-punkt { fill: var(--orange); stroke: var(--braun); stroke-width: 2.5; }
+.ik-muendung { fill: var(--blue); }
+.ik-punkt-text { font: 700 12px 'Fira Sans', sans-serif; fill: var(--fg); paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.ik-fakten { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
+.ik-fakten dt { font-weight: 700; color: var(--muted); }
+.ik-fakten dd { margin: 0; font-weight: 700; }
+.ik-lokal { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.ik-ton-quelle { margin: 10px 0 0; font-size: .72rem; color: var(--muted); }
+.ik-ton-quelle a { color: inherit; }

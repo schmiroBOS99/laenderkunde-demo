@@ -85,7 +85,8 @@
 .land-zeile.s-rand-nicht_gewusst { border-left-color: var(--st-nicht_gewusst); }
 .land-zeile.s-rand-gewusst { border-left-color: var(--st-gewusst); }
 .land-zeile.s-rand-gelernt { border-left-color: var(--st-gelernt); }
-.land-zeile.s-rand-gold { border-left-color: var(--st-gold); }
+.land-zeile.s-rand-gold { border-left-color: var(--st-gold); border-image: linear-gradient(180deg, #f7dc83, #d4a12a 45%, #f3d06a 60%, #a8770f) 1; }
+.map-svg .s-gold { fill: url(#gold-glanz); }
 .land-name { font-weight: 700; }
 .land-wert { font-size: .9rem; }
 .land-ok { color: var(--ok-dark); font-weight: 700; }

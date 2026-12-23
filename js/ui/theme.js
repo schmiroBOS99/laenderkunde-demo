@@ -28,6 +28,10 @@ const PROP = {
   temperatur: 'coral',
   fifa: 'green',
   staatsoberhaupt: 'yellow',
+  dichte: 'teal',
+  waehrung: 'yellow',
+  staatsform: 'blue',
+  unabhaengigkeit: 'orange',
   regierungschef: 'pink',
   niederschlag: 'blue',
   wohneigentum: 'orange',
@@ -46,7 +50,7 @@ export function gruppiert(properties) {
 
 // Lernstand-Stufen (Reihenfolge von „am besten“ zu „neu“); Farben als --st-<key> in base.css.
 export const STATUS = [
-  ['gold', 'Gold'],
+  ['gold', 'Verankert'],
   ['gelernt', 'Gefestigt'],
   ['gewusst', 'Gewusst'],
   ['nicht_gewusst', 'Nicht gewusst'],

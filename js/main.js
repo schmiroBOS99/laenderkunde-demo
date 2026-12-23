@@ -1,16 +1,19 @@
-// Einstieg: Daten laden, Seiten über den URL-Hash wechseln (#/, #/lernen, #/testen, #/karte, #/lernstand, #/leben).
-import { t, sprache, setzeSprache } from './i18n/index.js';
+// Einstieg: Daten laden, Seiten über den URL-Hash wechseln (#/, #/lernen, #/testen, #/karte, #/abzeichen, #/lernstand, #/leben, #/einstellungen).
+import { TESTMODUS } from './funktionen.js';
+import { t } from './i18n/index.js';
 import { loadData } from './data/load.js';
 import { renderHome } from './ui/home.js';
 import { renderMenu, sessionFromSettings } from './ui/menu.js';
 import { renderGame } from './ui/game.js';
+import { renderLaender } from './ui/laender.js';
 import { renderProgressPage } from './ui/progress-panel.js';
 import { renderLeben } from './ui/leben.js';
 import { recordAnswer, reviseAnswer, setStufe } from './storage/progress.js';
 import { zaehleKarte } from './storage/tagesserie.js';
 import { el } from './ui/dom.js';
 import { icon } from './ui/icons.js';
-import { zeigeAppInfo, setzeDaten } from './ui/info.js';
+import { setzeDaten } from './ui/info.js';
+import { renderEinstellungen } from './ui/einstellungen.js';
 import { zeigeTour, tourGesehen } from './ui/tour.js';
 import { merkeVerlauf } from './storage/verlauf.js';
 import { ebene, ebenenVerwerfen, popstateBehandelt } from './ui/zurueck.js';
@@ -23,18 +26,14 @@ const nav = document.getElementById('nav');
 
 const SEITEN = [
   ['#/lernen', 'Lernen', 'karten'],
-  ['#/testen', 'Testen', 'testen'],
+  ...(TESTMODUS ? [['#/testen', 'Testen', 'testen']] : []),
+  ['#/laender', 'Länder', 'globus'],
   ['#/lernstand', 'Lernstand', 'diagramm'],
+  ['#/einstellungen', 'Einstellungen', 'einstellungen'],
 ];
 
 nav.replaceChildren(
-  ...SEITEN.map(([href, text, symbol]) => el('a', { href }, icon(symbol), el('span', {}, t(text)))),
-  el('button', { type: 'button', class: 'nav-info', onclick: zeigeAppInfo, 'aria-label': t('Info zur App') },
-    icon('info'), el('span', {}, t('Info'))),
-  // Sprache umschalten: zeigt die jeweils andere Sprache
-  el('button', { type: 'button', class: 'nav-info nav-sprache', lang: sprache === 'de' ? 'en' : 'de',
-    title: sprache === 'de' ? 'Switch to English' : 'Auf Deutsch umschalten',
-    onclick: () => setzeSprache(sprache === 'de' ? 'en' : 'de') }, sprache === 'de' ? 'EN' : 'DE'));
+  ...SEITEN.map(([href, text, symbol]) => el('a', { href }, icon(symbol), el('span', {}, t(text)))));
 
 async function init() {
   startNativ();
@@ -68,10 +67,13 @@ async function init() {
       onRepeat: () => playSettings({ art: 'lernen', lernstand: ['nicht_gewusst'] }),
     }),
     '#/lernen': () => renderMenu(root, data, 'lernen', { onStart: play }),
-    '#/testen': () => renderMenu(root, data, 'testen', { onStart: play }),
+    ...(TESTMODUS ? { '#/testen': () => renderMenu(root, data, 'testen', { onStart: play }) } : {}),
     '#/karte': () => renderProgressPage(root, data, 'karte', render),
     '#/lernstand': () => renderProgressPage(root, data, 'uebersicht', render),
+    '#/abzeichen': () => renderProgressPage(root, data, 'abzeichen', render),
     '#/leben': () => renderLeben(root, data, spielHooks),
+    '#/laender': () => renderLaender(root, data),
+    '#/einstellungen': () => renderEinstellungen(root, data, render),
   };
 
   let gerendert = null;
@@ -79,7 +81,7 @@ async function init() {
     ebenenVerwerfen();
     const hash = routes[location.hash] ? location.hash : '#/';
     gerendert = location.hash;
-    const navHash = hash === '#/karte' ? '#/lernstand' : hash;   // Weltkarte ist eine Ansicht im Lernstand
+    const navHash = ['#/karte', '#/abzeichen'].includes(hash) ? '#/lernstand' : hash;   // Ansichten im Lernstand
     nav.querySelectorAll('a').forEach(a =>
       a.toggleAttribute('aria-current', a.getAttribute('href') === navHash));
     nav.querySelector('[aria-current]')?.setAttribute('aria-current', 'page');

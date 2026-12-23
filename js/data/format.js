@@ -32,6 +32,7 @@ export function formatNumber(v, rule) {
     case 'dezimal1': return DEZ1.format(v);
     case 'dezimal2': return DEZ2.format(v);
     case 'ganz': return GANZ.format(v);
+    case 'jahr': return v < 0 ? t('{j} v. Chr.', { j: -v }) : String(v);   // ohne Tausenderpunkt
     default: return String(v);
   }
 }

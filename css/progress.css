@@ -77,9 +77,10 @@
 .rang-leer { border-color: var(--border); color: var(--muted); }
 .rang-entdecker { background: var(--st-neu); color: var(--fg); }
 .rang-lehrling { background: var(--blue); color: var(--tinte); }
-.rang-routinier { background: var(--st-gewusst); color: var(--tinte); }
-.rang-experte { background: var(--st-gelernt); color: #fff; }
-.rang-meister { background: var(--purple); color: var(--tinte); }
+.rang-routinier { background: var(--royal); color: #fff; }
+.rang-experte { background: var(--purple); color: var(--tinte); }
+.rang-koryphaee { background: var(--st-gewusst); color: var(--tinte); }
+.rang-meister { background: var(--st-gelernt); color: #fff; }
 .rang-grossmeister { background: var(--st-gold); color: var(--tinte); }
 .stat-name .rang { margin-left: 6px; }
 

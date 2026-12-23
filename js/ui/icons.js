@@ -48,6 +48,15 @@ const PFADE = {
   flamme: '<path class="f" d="M12 21c-4 0-7-2.7-7-6.5 0-3.5 3-5.5 3.5-9 2 1.5 3 3.5 3 5.5 1-1 1.5-2.5 1.5-3.5 2.5 2 5 4.6 5 7 0 3.8-3 6.5-6 6.5z"/><path class="w" d="M12 21c-1.7 0-3-1.2-3-2.8 0-1.6 1.6-2.7 3-4.7 1.4 2 3 3.1 3 4.7 0 1.6-1.3 2.8-3 2.8z"/>',
   lautsprecher: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
   herz: '<path class="f" d="M12 20.5s-8.5-5-8.5-11A4.7 4.7 0 0 1 12 6.8a4.7 4.7 0 0 1 8.5 2.7c0 6-8.5 11-8.5 11z"/>',
+  dichte: '<rect class="f" x="3.5" y="3.5" width="17" height="17" rx="2"/><circle class="b" cx="8" cy="8" r="1.4"/><circle class="b" cx="12" cy="8" r="1.4"/><circle class="b" cx="16" cy="8" r="1.4"/><circle class="b" cx="8" cy="12" r="1.4"/><circle class="b" cx="12" cy="12" r="1.4"/><circle class="b" cx="16" cy="12" r="1.4"/><circle class="b" cx="8" cy="16" r="1.4"/><circle class="b" cx="12" cy="16" r="1.4"/>',
+  waehrung: '<rect class="f" x="2.5" y="6" width="19" height="12" rx="2"/><circle class="w" cx="12" cy="12" r="3"/><path d="M5.5 9.5v5M18.5 9.5v5"/>',
+  staatsform: '<path class="f" d="M3 9.5 12 4l9 5.5z"/><path d="M5.5 11v6.5M9.8 11v6.5M14.2 11v6.5M18.5 11v6.5M3.5 17.5h17M2.5 20.5h19"/>',
+  unabhaengigkeit: '<path class="f" d="M5.5 4h12l-2.5 4 2.5 4h-12z"/><path d="M5.5 21.5V3"/>',
+  design: '<circle class="w" cx="12" cy="12" r="8.5"/><path class="b" d="M12 3.5a8.5 8.5 0 0 1 0 17z"/>',
+  schloss: '<rect class="f" x="4.5" y="10" width="15" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+  dokument: '<path class="f" d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14.5 2.5V7H19M9 11.5h7M9 15h7M9 18.5h4"/>',
+  quellen: '<path class="f" d="M4 5.5c2.7-1.3 5.3-1.3 8 0v15c-2.7-1.3-5.3-1.3-8 0z"/><path class="w" d="M12 5.5c2.7-1.3 5.3-1.3 8 0v15c-2.7-1.3-5.3-1.3-8 0z"/>',
+  abzeichen: '<path class="w" d="M8 2.5h3l1.5 6.5-3 1zM16 2.5h-3l-1.5 6.5 3 1z"/><circle class="f" cx="12" cy="15" r="6.5"/><path d="M12 11.8l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/>',
 };
 
 export function icon(name, cls = 'icon') {

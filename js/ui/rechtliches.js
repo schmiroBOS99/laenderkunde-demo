@@ -46,14 +46,17 @@ function baustein(b) {
 // Inhalt eines Teils (ohne Titel)
 export const inhalt = teil => TEXTE[L][teil][1].map(baustein);
 
-// Dialog mit allen Teilen; `start` springt zum gewünschten Teil.
+// Zwei Dialoge: Datenschutz & Impressum | Quellen & Haftung; `start` springt zum gewünschten Teil.
+const GRUPPEN = [['Datenschutz & Impressum', ['datenschutz', 'impressum']], ['Quellen & Haftung', ['quellen', 'haftung']]];
+
 export function zeigeRechtliches(start = 'datenschutz') {
-  const abschnitte = TEILE.map(teil => el('section', { class: 'recht-teil', id: `recht-${teil}` },
+  const [name, teile] = GRUPPEN.find(([, g]) => g.includes(start));
+  const abschnitte = teile.map(teil => el('section', { class: 'recht-teil', id: `recht-${teil}` },
     el('h2', {}, titel(teil)), ...inhalt(teil)));
-  const nav = el('nav', { class: 'recht-nav' }, ...TEILE.map(teil => el('button', { type: 'button', class: 'btn btn-klein',
-    onclick: () => abschnitte[TEILE.indexOf(teil)].scrollIntoView({ behavior: 'smooth' }) }, titel(teil))));
-  const dlg = oeffne([t('Rechtliches')], nav, ...abschnitte);
+  const nav = el('nav', { class: 'recht-nav' }, ...teile.map((teil, i) => el('button', { type: 'button', class: 'btn btn-klein',
+    onclick: () => abschnitte[i].scrollIntoView({ behavior: 'smooth' }) }, titel(teil))));
+  const dlg = oeffne([t(name)], nav, ...abschnitte);
   dlg.classList.add('recht-dialog');
-  if (start !== TEILE[0]) abschnitte[TEILE.indexOf(start)].scrollIntoView();
+  if (start !== teile[0]) abschnitte[teile.indexOf(start)].scrollIntoView();
   return dlg;
 }

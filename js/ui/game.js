@@ -3,15 +3,17 @@ import { formatValue } from '../data/format.js';
 import { getRank, formatRank } from '../data/rank.js';
 import { el } from './dom.js';
 import { icon } from './icons.js';
-import { propFarbe, statusFarbe, STATUS } from './theme.js';
-import { loadProgress, statusOf } from '../storage/progress.js';
+import { propFarbe, STATUS } from './theme.js';
+import { loadProgress, statusOf, serieVon, GELERNT_AB, GOLD_AB } from '../storage/progress.js';
 import { pruefeText } from '../data/textpruefung.js';
 import { renderSummary } from './summary.js';
+import { ABZEICHEN, abzeichenVon } from '../data/abzeichen.js';
+import { zeigeFreischaltung } from './sammelkarte.js';
 import { infoButton } from './info.js';
 import { wertFormular, rangFormular, textFormular } from './schaetzkarte.js';
-import { bereichText } from '../data/schaetzen.js';
-import { sprechKnopf } from './sprachausgabe.js';
 import { setzeUmriss } from './umriss.js';
+import { ORT_FELDER } from '../data/orte.js';
+import { zeigeInfokarte } from './infokarte.js';
 import { t, LOCALE } from '../i18n/index.js';
 
 const fmt = new Intl.NumberFormat(LOCALE);
@@ -26,22 +28,10 @@ export function flag(country) {
   return img;
 }
 
-// Flagge, Name und Vorlese-Knöpfe (Deutsch; Landessprache, wenn der Name dort anders lautet).
+// Flagge und Name
 export function landKopf(country) {
-  const lokal = country.sprachcode && country.name_lokal && country.name_lokal !== country.name_de;
   return el('div', { class: 'country' }, flag(country), el('h2', {}, country.name_de),
-    ...(country.status === 'gebiet' ? [el('span', { class: 'gebiet-marke', title: t('Abhängiges oder umstrittenes Gebiet') }, t('Gebiet'))] : []),
-    el('div', { class: 'sprech-leiste' }, sprechKnopf(country.name_de),
-      ...(lokal ? [sprechKnopf(country.name_lokal, country.sprachcode)] : [])));
-}
-
-// Vorlese-Knöpfe in der Titelzeile der Rückseite, nur bei prop.vorlesen; Hauptstadt zusätzlich in Landessprache.
-function sprechLeiste(country, prop, wert) {
-  if (!prop.vorlesen) return '';
-  const lokal = prop.key === 'hauptstadt' && country.sprachcode && country.hauptstadt_lokal
-    && country.hauptstadt_lokal !== country.hauptstadt;
-  return el('div', { class: 'sprech-leiste' }, sprechKnopf(`${prop.label}: ${wert}`),
-    ...(lokal ? [sprechKnopf(country.hauptstadt_lokal, country.sprachcode)] : []));
+    ...(country.status === 'gebiet' ? [el('span', { class: 'gebiet-marke', title: t('Abhängiges oder umstrittenes Gebiet') }, t('Gebiet'))] : []));
 }
 
 // Vergleichsgruppe für den Rang: alle Staaten (ohne Gebiete) oder nur die der gewählten Kontinente.
@@ -60,7 +50,7 @@ export function rankScope(data, kontinente) {
 function texthinweis(prop) {
   if (prop.pruefung === 'person') return t('Nachname genügt');
   if (prop.pruefung === 'liste') return t('Alle nennen, Reihenfolge egal');
-  if (prop.alternativen) return t('Auch in Landessprache oder Englisch');
+  if (prop.alternativen) return t('Auch in Landessprache');
   return '';
 }
 
@@ -72,7 +62,7 @@ function testFront(country, prop, rank, ctx, abfrage, fertig, setEingabe) {
   }
   const zahl = cb => (abfrage === 'platz' && rank
     ? rangFormular(prop, rank, cb)
-    : wertFormular(country, prop, bereichText(ctx.alle, prop, '–'), cb));
+    : wertFormular(country, prop, cb));
   if (!prop.namensfrage || !country[prop.namensfeld]) return zahl(fertig);
 
   const name = textFormular({
@@ -88,11 +78,15 @@ function testFront(country, prop, rank, ctx, abfrage, fertig, setEingabe) {
   return name;
 }
 
-const STUFEN_KNOEPFE = [['nicht_gewusst', 'Nicht gewusst'], ['gewusst', 'Gewusst'], ['gelernt', 'Gefestigt'], ['gold', 'Gold']];
 const STUFEN_NAME = Object.fromEntries(STATUS);
+// „ · noch 2× bis Gefestigt“ (opt.serie = richtige Antworten in Folge)
+function bisZurNaechsten({ stufe, serie = 0 }) {
+  const [ziel, ab] = stufe === 'gewusst' ? ['Gefestigt', GELERNT_AB] : stufe === 'gelernt' ? ['Verankert', GOLD_AB] : [];
+  return ziel ? ' · ' + t('noch {n}× bis {stufe}', { n: ab - serie, stufe: t(ziel) }) : '';
+}
 
 // Eine Karte. Alle Karten sind gleich groß; die Wertung sitzt unten auf der Rückseite.
-// opt.art "lernen": Umdrehen, dann selbst einstufen (4 Knöpfe, änderbar).
+// opt.art "lernen": Umdrehen, dann Gewusst / Nicht gewusst (änderbar); die Stufe steigt über richtige Antworten in Folge.
 // opt.art "testen": Eingabe wird geprüft (Texte frei, Zahlen als Wert- bzw. Platz-Schätzung je opt.abfrage);
 //   die Wertung lässt sich danach ändern (gilt dann als ungeprüft), außer bei opt.ohneKorrektur.
 // opt.onAntwort({ gewusst, korrektur, geprueft, stufe? }); opt.stufe = bisherige Stufe, opt.stichprobe = Gold-Stichprobe.
@@ -117,18 +111,7 @@ export function karte(country, prop, index, ctx, opt) {
   };
 
   let unten;
-  if (opt.art === 'lernen') {
-    let gewaehlt = null;
-    unten = el('div', { class: 'card-stufen' }, ...STUFEN_KNOEPFE.map(([stufe, text]) =>
-      el('button', { type: 'button', class: 'btn stufe-btn', style: statusFarbe(stufe), onclick: e => {
-        if (gewaehlt === stufe) return;
-        const korrektur = gewaehlt !== null;
-        gewaehlt = stufe;
-        unten.querySelectorAll('.stufe-btn').forEach(b => b.classList.toggle('gewaehlt', b === e.currentTarget));
-        markiere(stufe !== 'nicht_gewusst');
-        opt.onAntwort({ gewusst: stufe !== 'nicht_gewusst', korrektur, geprueft: false, stufe });
-      } }, t(text))));
-  } else if (opt.ohneKorrektur) {
+  if (opt.ohneKorrektur) {
     unten = el('div', { class: 'card-wertung leer' });
   } else {
     unten = el('div', { class: 'card-wertung' },
@@ -140,14 +123,18 @@ export function karte(country, prop, index, ctx, opt) {
 
   // Oben die Kategorie, unten die Wertung, dazwischen vertikal zentriert die Antwort.
   const back = el('div', { class: 'card-face card-back' },
-    el('div', { class: 'card-label' }, icon(prop.key), prop.label, sprechLeiste(country, prop, wert)),
+    el('div', { class: 'card-label' }, icon(prop.key), prop.label),
     el('div', { class: 'card-mitte' },
-      el('div', { class: wert.length > 24 ? 'card-value long' : 'card-value' }, wert),
+      // Hauptstadt, Berg, Fluss: Name antippen öffnet die Infokarte
+      ORT_FELDER.includes(prop.key) && country[prop.key] != null
+        ? el('button', { type: 'button', class: (wert.length > 24 ? 'card-value long' : 'card-value') + ' ort-link',
+          title: t('Infokarte öffnen'), onclick: () => zeigeInfokarte(country, prop, index) }, wert)
+        : el('div', { class: wert.length > 24 ? 'card-value long' : 'card-value' }, wert),
       ergebnis,
       ...(rank ? [el('div', { class: 'card-rank', title: prop.platz1 ? t('Platz 1 = {land}', { land: prop.platz1 }) : '' },
         formatRank(rank) + ctx.scope.suffix)] : []),
       ...(opt.art === 'lernen' && opt.stufe && opt.stufe !== 'neu'
-        ? [el('div', { class: 'card-bisher' }, t('Bisher: {stufe}', { stufe: t(STUFEN_NAME[opt.stufe]) }))] : [])),
+        ? [el('div', { class: 'card-bisher' }, t('Bisher: {stufe}', { stufe: t(STUFEN_NAME[opt.stufe]) }) + bisZurNaechsten(opt))] : [])),
     unten);
 
   let front;
@@ -171,8 +158,7 @@ export function karte(country, prop, index, ctx, opt) {
 
   // Info-Knopf liegt über der Karte, nicht in einem anderen Knopf (verschachtelte Buttons sind ungültig).
   box.append(el('div', { class: 'card-inner' }, front, back), infoButton(prop, index));
-  if (opt.stichprobe) box.append(el('div', { class: 'card-stichprobe', title: t('Selbst als Gold eingestuft – stimmt das?') }, t('Stichprobe')));
-  if (opt.art === 'lernen') box.classList.add('card-lernen');
+  if (opt.stichprobe) box.append(el('div', { class: 'card-stichprobe', title: t('Selbst als verankert eingestuft – stimmt das?') }, t('Stichprobe')));
   return box;
 }
 
@@ -187,11 +173,19 @@ export function renderGame(root, data, session, hooks, kontinente = null, modus 
   const total = session.reduce((n, s) => n + s.props.length, 0);
   const results = [];
   let i = 0;
+  // Abzeichen der Länder vor der Runde (nur Staaten), danach neue bzw. höhere als Freischaltung zeigen
+  const stufeVon = iso3 => { const c = data.staaten[iso3]; return c ? ABZEICHEN.indexOf(abzeichenVon(c, data.properties, loadProgress())) : -1; };
+  const vorher = new Map(session.map(s => [s.iso3, stufeVon(s.iso3)]));
 
-  const finish = () => renderSummary(root, data, results, {
-    onRepeat: s => renderGame(root, data, s, hooks, kontinente, modus),
-    onMenu: hooks.onMenu,
-  });
+  const finish = () => {
+    renderSummary(root, data, results, {
+      onRepeat: s => renderGame(root, data, s, hooks, kontinente, modus),
+      onMenu: hooks.onMenu,
+    });
+    const neu = [...vorher].map(([iso3, alt]) => [iso3, stufeVon(iso3)]).filter(([iso3, s]) => s > vorher.get(iso3))
+      .map(([iso3, s]) => ({ c: data.staaten[iso3], stufe: ABZEICHEN[s] }));
+    zeigeFreischaltung(data, neu);
+  };
 
   function show() {
     const { iso3, props: keys, stichproben = [] } = session[i];
@@ -215,6 +209,7 @@ export function renderGame(root, data, session, hooks, kontinente = null, modus 
       art: modus.art,
       abfrage: modus.abfrage,
       stufe: statusOf(progress, iso3, key),
+      serie: serieVon(progress, iso3, key),
       stichprobe: stichproben.includes(key),
       onAntwort: ({ gewusst, korrektur, geprueft, stufe }) => {
         if (korrektur) {

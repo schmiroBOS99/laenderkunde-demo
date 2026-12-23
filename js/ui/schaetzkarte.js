@@ -3,12 +3,13 @@
 import { t, LOCALE } from '../i18n/index.js';
 import { parseZahl, pruefe, formatEingabe, toleranzKurz, toleranzText, rangSchaetzen } from '../data/schaetzen.js';
 import { el } from './dom.js';
+import { formatNumber } from '../data/format.js';
 import { icon } from './icons.js';
 
 const genau = new Intl.NumberFormat(LOCALE, { maximumSignificantDigits: 6 });
 
 // opt: { prop, s (Schätz-Konfiguration), wahr (in Eingabeeinheiten), einheit (Anzeige neben dem Feld),
-//        hinweis (Bereich bzw. Platz 1), toleranz („Richtig bei …“), titel (Tooltip), vorschau?(x) → Text,
+//        hinweis? (Platz 1), toleranz („Richtig bei …“), titel (Tooltip), vorschau?(x) → Text,
 //        alsText(x) → Schätzung für die Rückseite, abwEinheit (Einheit der Abweichung) }
 // onFertig(richtig, ergebnistext) nach Prüfen bzw. „Weiß nicht“.
 export function schaetzFormular(opt, onFertig) {
@@ -37,8 +38,8 @@ export function schaetzFormular(opt, onFertig) {
       el('span', { class: 'schaetz-einheit' }, opt.einheit),
       el('button', { type: 'submit', class: 'schaetz-ok', 'aria-label': t('Prüfen'), title: t('Prüfen (Enter)') }, icon('pfeil'))),
     vorschau,
-    el('div', { class: 'schaetz-hinweis', title: opt.titel }, opt.hinweis),
-    el('div', { class: 'schaetz-toleranz' }, opt.toleranz),
+    ...(opt.hinweis ? [el('div', { class: 'schaetz-hinweis' }, opt.hinweis)] : []),
+    el('div', { class: 'schaetz-toleranz', title: opt.titel }, opt.toleranz),
     el('button', { type: 'button', class: 'schaetz-weiss-nicht',
       onclick: () => fertig(false, t('Keine Schätzung abgegeben')) }, t('Weiß nicht')));
 
@@ -62,17 +63,16 @@ export function schaetzFormular(opt, onFertig) {
 }
 
 // Wert schätzen (Feld "schaetzen"), z. B. Einwohner in Mio.
-export function wertFormular(country, prop, bereich, onFertig) {
+export function wertFormular(country, prop, onFertig) {
   const s = prop.schaetzen;
   return schaetzFormular({
     prop, s,
     wahr: country[prop.key] / s.faktor,
     einheit: s.einheit,
-    hinweis: t('Bereich {b}', { b: bereich }),
     toleranz: t('Richtig bei {tol}', { tol: toleranzKurz(s) }),
-    titel: t('Wertebereich {b}, richtig bei {tol}', { b: bereich, tol: toleranzText(s) }),
-    alsText: x => `${formatEingabe(x)} ${s.einheit}`,
-    abwEinheit: s.einheit,
+    titel: t('Richtig bei {tol}', { tol: toleranzText(s) }),
+    alsText: x => prop.rundung === 'jahr' ? formatNumber(Math.round(x), 'jahr') : `${formatEingabe(x)} ${s.einheit}`,
+    abwEinheit: prop.rundung === 'jahr' ? t('Jahre') : s.einheit,
     // Umrechnung in die normale Einheit, z. B. 0,00044 Tsd. km² → „= 0,44 km²“
     vorschau: s.faktor !== 1 ? x => `= ${genau.format(x * s.faktor)}${prop.einheit ? ' ' + prop.einheit : ''}` : null,
   }, onFertig);

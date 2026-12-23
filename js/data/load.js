@@ -3,7 +3,7 @@ import { sprache } from '../i18n/index.js';
 
 // Englisch: englische Felder über die deutschen legen, damit die Oberfläche nur ein Feld kennt.
 // Länder: name_en → name_de, <feld>_en → <feld>; der deutsche Text wird zur gültigen Alternative im Test.
-// Eigenschaften: prop.en = { label, einheit, erklaerung, platz1, vorsatz, namensfrage, zahlfrage, schaetzen_einheit }.
+// Eigenschaften: prop.en = { label, einheit, erklaerung, platz1, platzierung, vorsatz, namensfrage, zahlfrage, schaetzen_einheit }.
 function englisch(countries, properties) {
   for (const p of properties) {
     const en = p.en ?? {};

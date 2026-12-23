@@ -1,0 +1,22 @@
+/* Einstellungen (#/einstellungen) und Anleitung */
+.einstellungen > h1 { margin: 0 0 20px; font-size: 2rem; }
+.einst-bereich h2 { margin: 0 0 6px; }
+.einst-liste { list-style: none; padding: 0; margin: 0; }
+.einst-liste > li + li { border-top: 2px dashed var(--border); }
+.einst-zeile { display: flex; align-items: center; gap: 12px; padding: 10px 2px; flex-wrap: wrap; }
+.einst-knopf { width: 100%; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; border-radius: var(--radius); flex-wrap: nowrap; }
+.einst-knopf:hover { background: var(--card); }
+.einst-symbol { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: none; border-radius: 12px; background: var(--c); border: var(--rand); box-shadow: var(--schatten-klein); }
+.einst-symbol .icon { width: 1.4rem; height: 1.4rem; color: var(--braun); }
+.einst-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 12rem; min-width: 0; }
+.einst-text small { color: var(--muted); font-size: .82rem; }
+.einst-zeile .pills { margin: 0; }
+.einst-pfeil { font-size: 1.6rem; line-height: 1; color: var(--muted); }
+.einst-select { font: inherit; padding: 6px 10px; border: var(--rand); border-radius: var(--radius); background: var(--card); color: var(--fg); }
+
+.anleitung-teil { border-top: 2px dashed var(--border); padding: 4px 0; }
+.anleitung-teil summary { cursor: pointer; padding: 8px 0; font-weight: 700; font-family: var(--f-titel); letter-spacing: .02em; }
+.anleitung-teil p { margin: 0 0 10px; }
+.anleitung-liste { list-style: none; padding: 0; margin: 0 0 10px; display: grid; gap: 8px; }
+.anleitung-liste li { display: flex; align-items: center; gap: 8px; }
+.anleitung-liste li > :first-child { flex: none; }

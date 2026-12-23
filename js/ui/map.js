@@ -1,6 +1,7 @@
 // Weltkarte (Ansicht im Lernstand): Färbung nach Lernstand für eine Eigenschaft oder Durchschnitt aller,
 // Tooltip, Zoom, Kleinstaaten als Punkte. Klick auf ein Land öffnet dessen Karten (Stufe manuell änderbar).
 // Nutzt die globalen Bibliotheken d3 und topojson aus lib/.
+import { TESTMODUS } from '../funktionen.js';
 import { t, LOCALE } from '../i18n/index.js';
 import { loadAtlas } from '../data/load.js';
 import { formatValue } from '../data/format.js';
@@ -62,7 +63,7 @@ function klasse(c, prop, progress, props) {
 }
 
 // Alle Karten eines Landes mit Stufe zum Ändern (Selbsteinschätzung/Korrektur, zählt nicht als Antwort).
-function zeigeLand(data, c, onChange) {
+export function zeigeLand(data, c, onChange) {
   const progress = loadProgress();
   const auswahl = p => {
     const sel = el('select', { class: 'land-stufe', 'aria-label': `Stufe ${p.label}`,
@@ -71,12 +72,12 @@ function zeigeLand(data, c, onChange) {
     const zeile = el('li', { class: `land-zeile s-rand-${sel.value}` },
       el('span', { class: 'land-name' }, p.label),
       el('span', { class: 'land-wert' }, formatValue(c, p),
-        ...(istBestaetigt(progress, c.iso3, p.key) ? [el('span', { class: 'land-ok', title: 'Im Test bestätigt' }, ' ✓')] : [])),
+        ...(TESTMODUS && istBestaetigt(progress, c.iso3, p.key) ? [el('span', { class: 'land-ok', title: 'Im Test bestätigt' }, ' ✓')] : [])),
       sel);
     return zeile;
   };
   oeffne([flag(c), c.name_de],
-    el('p', { class: 'land-hinweis' }, 'Stufe hier selbst ändern (z. B. Gold herabstufen). ✓ = im Test bestätigt; eine Änderung hebt die Bestätigung auf.'),
+    el('p', { class: 'land-hinweis' }, TESTMODUS ? 'Stufe hier selbst ändern (z. B. Verankert herabstufen). ✓ = im Test bestätigt; eine Änderung hebt die Bestätigung auf.' : 'Stufe hier selbst ändern.'),
     ...gruppiert(data.properties).flatMap(([gruppe, props]) => {
       const mit = props.filter(p => hasValue(c, p.key));
       return mit.length ? [el('h3', {}, gruppe), el('ul', { class: 'land-liste' }, ...mit.map(auswahl))] : [];
@@ -114,6 +115,11 @@ export async function renderMap(root, data) {
     .attr('class', 'map-svg')
     .attr('role', 'img')
     .attr('aria-label', t('Weltkarte'));
+  // Gold-Verlauf wie --gold-glanz (je Land über seine Fläche)
+  const verlauf = svg.append('defs').append('linearGradient')
+    .attr('id', 'gold-glanz').attr('x1', 0).attr('y1', 0).attr('x2', 1).attr('y2', 1);
+  [[0, '#f7dc83'], [.4, '#d4a12a'], [.58, '#f3d06a'], [1, '#a8770f']].forEach(([o, f]) =>
+    verlauf.append('stop').attr('offset', o).attr('stop-color', f));
   const g = svg.append('g');
 
   const laender = g.selectAll('path')
@@ -194,7 +200,7 @@ export async function renderMap(root, data) {
     if (!prop) {
       controls.replaceChildren(select);
       erklaerung.replaceChildren(el('strong', {}, 'Alle Kategorien: '),
-        t('Jedes Land in der durchschnittlichen Stufe seiner schon abgefragten Karten (Nicht gewusst = 1 bis Gold = 4, gerundet). Wie viele Karten abgefragt sind, zeigt der Tooltip.'));
+        t('Jedes Land in der durchschnittlichen Stufe seiner schon abgefragten Karten (Nicht gewusst = 1 bis Verankert = 4, gerundet). Wie viele Karten abgefragt sind, zeigt der Tooltip.'));
       hideTip();
       return;
     }

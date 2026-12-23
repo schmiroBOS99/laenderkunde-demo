@@ -1,4 +1,4 @@
-// Geführte Tour: beim ersten Start automatisch, danach über „Info“ erneut aufrufbar.
+// Geführte Tour: beim ersten Start automatisch, danach über Einstellungen → Hilfe erneut aufrufbar.
 // Dialog mit Schritten (Bild, Titel, Text); Zurück/Weiter, Punkte, Überspringen, Pfeiltasten.
 import { t } from '../i18n/index.js';
 import { el } from './dom.js';
@@ -17,14 +17,16 @@ const stufe = key => el('span', { class: 'tour-stufe', style: statusFarbe(key) }
 const SCHRITTE = () => [
   { titel: 'Willkommen!', bild: [kachel('globus', 'blue')],
     text: 'Lerne Zahlen und Fakten zu allen Ländern der Welt – Hauptstädte, Einwohner, Berge, Flüsse und vieles mehr – mit Karteikarten.' },
-  { titel: 'Spiel starten', bild: [kachel('karten', 'orange'), kachel('testen', 'coral'), kachel('herz', 'pink')],
-    text: 'Wähle „Lernen“, „Testen“ oder „3 Leben“. Im Menü legst du Kategorien, Kontinente und die Anzahl der Länder fest. „Jetzt lernen“ auf der Startseite startet sofort.' },
+  { titel: 'Spiel starten', bild: [kachel('karten', 'orange'), kachel('herz', 'pink')],
+    text: 'Wähle „Lernen“ oder „3 Leben“. Im Menü legst du Kategorien, Kontinente und die Anzahl der Länder fest. „Jetzt lernen“ auf der Startseite startet sofort.' },
   { titel: 'Karten umdrehen und schätzen', bild: [kachel('einwohner', 'teal'), kachel('pfeil', 'yellow'), kachel('hauptstadt', 'purple')],
-    text: 'Beim Lernen tippst du eine Karte an, um sie umzudrehen. Beim Testen gibst du die Antwort ein: Texte tippen, Zahlen schätzen – richtig ist alles innerhalb der Toleranz auf der Karte.' },
+    text: 'Beim Lernen tippst du eine Karte an, um sie umzudrehen. Bei „3 Leben“ schätzt du die Zahl – richtig ist alles innerhalb der Toleranz auf der Karte.' },
   { titel: 'Wertung', bild: [kachel('ja', 'green'), kachel('nein', 'coral')],
-    text: 'Beim Lernen stufst du dich selbst ein. Im Test prüft die App deine Antwort. Nur Tests bestätigen eine Karte – und nur bestätigte Karten zählen für deine Ränge.' },
+    text: 'Nach dem Umdrehen sagst du, ob du es gewusst hast. Richtige Antworten in Folge lassen die Stufe steigen. Unter „Länder“ stellst du Stufen auch direkt ein.' },
+  { titel: 'Infos und Infokarten', bild: [kachel('info', 'blue'), kachel('hauptstadt', 'purple'), kachel('fluss', 'teal')],
+    text: 'Das ⓘ auf der Vorderseite erklärt die Kategorie: was gemessen wird, wer Platz 1 ist und von welchem bis zu welchem Wert die Länder reichen. Auf der Rückseite kannst du Hauptstadt, Berg oder Fluss antippen – die Infokarte zeigt Foto, Lage, Fakten und den Namen in Landessprache mit echter Aussprache.' },
   { titel: 'Lernstufen', fertig: true, bild: [el('span', { class: 'tour-stufen' }, ...['nicht_gewusst', 'gewusst', 'gelernt', 'gold'].map(stufe))],
-    text: t('Jede Karte hat eine Stufe. Richtig beantwortet steigt sie: {gelernt}-mal in Folge = Gefestigt, {gold}-mal = Gold. Eine falsche Antwort macht sie wieder rot – außer bei Gold.',
+    text: t('Jede Karte hat eine Stufe. Richtig beantwortet steigt sie: {gelernt}-mal in Folge = Gefestigt, {gold}-mal = Verankert (Gold). Eine falsche Antwort macht sie wieder rot – außer bei Verankert.',
       { gelernt: GELERNT_AB, gold: GOLD_AB }) },
   { titel: 'Weltkarte', bild: [kachel('globus', 'green'), kachel('diagramm', 'blue')],
     text: 'Unter „Lernstand“ siehst du deinen Fortschritt und auf der Weltkarte, welche Länder du schon kannst. Ein Klick auf ein Land zeigt alle seine Karten.' },

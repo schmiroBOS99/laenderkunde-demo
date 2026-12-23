@@ -12,41 +12,67 @@ function polygone(features) {
     : f.geometry.type === 'MultiPolygon' ? f.geometry.coordinates : []);
 }
 
-// Größte Teilfläche, dann schrittweise alle, die nahe an schon gewählten liegen.
-function kerngebiet(polys) {
-  const teile = polys.map(coordinates => {
-    let g = { type: 'Polygon', coordinates };
-    // Kleine Inseln haben im Atlas teils die falsche Umlaufrichtung (d3 hält sie dann für „alles außer der Insel“).
-    if (d3.geoArea(g) > 2 * Math.PI) g = { type: 'Polygon', coordinates: coordinates.map(r => [...r].reverse()) };
-    const ring = coordinates[0];
-    const punkte = ring.filter((_, i) => i % Math.max(1, Math.floor(ring.length / 40)) === 0);
-    return { g, flaeche: d3.geoArea(g), mitte: d3.geoCentroid(g), punkte };
-  }).sort((a, b) => b.flaeche - a.flaeche);
-  const kern = [teile.shift()];
-  // Winzige Inseln (< 1 % der größten Teilfläche) weglassen, sonst schrumpfen Inselstaaten auf Punkte.
-  for (let i = teile.length - 1; i >= 0; i--) if (teile[i].flaeche < kern[0].flaeche / 100) teile.splice(i, 1);
+function teil(coordinates) {
+  let g = { type: 'Polygon', coordinates };
+  // Kleine Inseln haben im Atlas teils die falsche Umlaufrichtung (d3 hält sie dann für „alles außer der Insel“).
+  if (d3.geoArea(g) > 2 * Math.PI) g = { type: 'Polygon', coordinates: coordinates.map(r => [...r].reverse()) };
+  const ring = coordinates[0];
+  const punkte = ring.filter((_, i) => i % Math.max(1, Math.floor(ring.length / 40)) === 0);
+  return { g, flaeche: d3.geoArea(g), mitte: d3.geoCentroid(g), punkte };
+}
+const multi = teile => ({ type: 'MultiPolygon', coordinates: teile.map(k => k.g.coordinates) });
+
+// Kerngebiet: größte Teilfläche, dann schrittweise alle, die nahe an schon gewählten liegen.
+// fern = Teilflächen weit weg vom Kerngebiet (jede Größe, z. B. Kanaren, Azoren).
+function aufteilen(polys, nah = NAH) {
+  const alle = polys.map(teil).sort((a, b) => b.flaeche - a.flaeche);
+  const kern = [alle[0]];
+  // Winzige Inseln (< 1 % der größten Teilfläche) gehören nicht zum Kern, sonst schrumpfen Inselstaaten auf Punkte.
+  const rest = alle.slice(1).filter(t => t.flaeche >= kern[0].flaeche / 100);
   let neu = true;
   while (neu) {
     neu = false;
-    for (let i = teile.length - 1; i >= 0; i--) {
-      const t = teile[i];
-      if (kern.some(k => k.punkte.some(p => d3.geoDistance(p, t.mitte) < NAH))) {
-        kern.push(...teile.splice(i, 1));
+    for (let i = rest.length - 1; i >= 0; i--) {
+      if (kern.some(k => k.punkte.some(p => d3.geoDistance(p, rest[i].mitte) < nah))) {
+        kern.push(...rest.splice(i, 1));
         neu = true;
       }
     }
   }
-  return { type: 'MultiPolygon', coordinates: kern.map(k => k.g.coordinates) };
+  const fern = alle.filter(t => !kern.includes(t) && !kern.some(k => k.punkte.some(p => d3.geoDistance(p, t.mitte) < nah)));
+  return { kern, fern };
+}
+const kerngebiet = polys => multi(aufteilen(polys).kern);
+
+// Teilflächen eines Landes aus dem Atlas
+async function polygoneVon(country) {
+  const features = await loadAtlas();
+  const name = NAME_FALLBACK[country.iso3];
+  return polygone(features.filter(f => (country.isonum && f.id === country.isonum) || (name && f.properties.name === name)));
+}
+
+// Kerngebiet und ferne Gebiete (in Gruppen, die nah beieinander liegen) für die Sammelkarte.
+// { kern: GeoJSON | null, gebiete: [{ geo, mitte, flaeche }] } – gebiete nach Fläche absteigend.
+// nahKm: bis zu diesem Abstand gehört eine Teilfläche zum Kerngebiet.
+export async function umrissTeile(country, nahKm = 900) {
+  const polys = await polygoneVon(country);
+  if (!polys.length) return { kern: null, gebiete: [] };
+  const { kern, fern } = aufteilen(polys, nahKm / 6371);
+  const gruppen = [];
+  for (const t of fern) {
+    const g = gruppen.find(g => g.some(x => d3.geoDistance(x.mitte, t.mitte) < 700 / 6371));
+    g ? g.push(t) : gruppen.push([t]);
+  }
+  const gebiete = gruppen.map(g => { const geo = multi(g); return { geo, mitte: d3.geoCentroid(geo), flaeche: d3.geoArea(geo) }; })
+    .sort((a, b) => b.flaeche - a.flaeche);
+  return { kern: multi(kern), gebiete };
 }
 
 // Liefert eine data:-URL (SVG, schwarze Fläche) oder null, wenn das Land keine Fläche im Atlas hat.
 export async function umrissBild(country) {
   if (cache.has(country.iso3)) return cache.get(country.iso3);
-  const features = await loadAtlas();
-  const name = NAME_FALLBACK[country.iso3];
-  const fs = features.filter(f => (country.isonum && f.id === country.isonum) || (name && f.properties.name === name));
   let url = null;
-  const polys = polygone(fs);
+  const polys = await polygoneVon(country);
   if (polys.length) {
     const geo = kerngebiet(polys);
     const [lon, lat] = d3.geoCentroid(geo);

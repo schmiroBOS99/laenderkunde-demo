@@ -25,6 +25,12 @@ export const STUFEN = ['neu', 'nicht_gewusst', 'gewusst', 'gelernt', 'gold'];
 const serieOf = e => e.serie ?? (e.letztes === 'gewusst' ? 1 : 0);
 const eintrag = (progress, iso3, propKey) => progress[`${iso3}|${propKey}`];
 
+// Richtige Antworten in Folge einer Karte (0 ohne Eintrag)
+export function serieVon(progress, iso3, propKey) {
+  const e = eintrag(progress, iso3, propKey);
+  return e ? serieOf(e) : 0;
+}
+
 export function statusOf(progress, iso3, propKey) {
   const e = eintrag(progress, iso3, propKey);
   if (!e || !e.letztes) return 'neu';

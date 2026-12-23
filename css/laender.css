@@ -1,0 +1,36 @@
+/* Seite „Länder“ (js/ui/laender.js): Raster wie Abzeichen, Dialog mit Antworten und Stufen-Knöpfen */
+.abz-land { background: var(--card); }
+.laender-leiste .hint { margin-top: 0; }
+.laender-suche { width: 100%; box-sizing: border-box; font: inherit; padding: 8px 12px; border: var(--rand); border-radius: 10px; background: var(--card); color: var(--fg); }
+
+.dialog-schnell .dialog-body h3 { margin: 16px 0 6px; }
+.schnell-kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+.schnell-modus { gap: 6px; }
+.schnell-modus .pill-body { padding: 6px 14px; }
+.schnell-alle { padding: 5px 12px; font-size: .9rem; }
+.schnell-alle[hidden] { display: none; }
+.schnell-hinweis { margin: 8px 0 0; font-size: .85rem; }
+.dialog-body ul.schnell-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.schnell-zeile { border-left: 6px solid var(--st-neu); }
+.schnell-zeile.s-rand-nicht_gewusst { border-left-color: var(--st-nicht_gewusst); }
+.schnell-zeile.s-rand-gewusst { border-left-color: var(--st-gewusst); }
+.schnell-zeile.s-rand-gelernt { border-left-color: var(--st-gelernt); }
+.schnell-zeile.s-rand-gold { border-image: linear-gradient(180deg, #f7dc83, #d4a12a 45%, #f3d06a 60%, #a8770f) 1; }
+.schnell-kopfzeile { width: 100%; display: grid; grid-template-columns: minmax(7rem, 1fr) 1.4fr auto; gap: 10px; align-items: center;
+  padding: 6px 4px 6px 10px; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; border-radius: 0 8px 8px 0; }
+.schnell-kopfzeile:hover { background: color-mix(in srgb, var(--card) 60%, transparent); }
+.schnell-name { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: .9rem; }
+.schnell-name .icon { width: 1.2rem; height: 1.2rem; flex: none; }
+.schnell-wert { position: relative; font-size: .95rem; font-weight: 700; padding: 2px 6px; }
+.schnell-pfeil { width: .5rem; height: .5rem; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); margin: 0 6px 4px; transition: transform .15s; }
+.offen .schnell-pfeil { transform: rotate(-135deg); margin-bottom: 0; }
+.schnell-deckel { display: none; }
+.verdeckt .schnell-antwort { visibility: hidden; }
+.verdeckt .schnell-deckel { display: grid; place-items: center; position: absolute; inset: 0; border-radius: 8px; border: 2px dashed var(--border); background: var(--bg); color: var(--muted); font-size: .8rem; }
+.verdeckt .schnell-kopfzeile:hover .schnell-deckel { border-color: var(--braun); color: var(--fg); }
+.schnell-stufen { display: none; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 2px 4px 8px 10px; }
+.offen .schnell-stufen { display: grid; }
+.schnell-stufe { padding: 4px 2px; font-size: .75rem; min-height: 0; background: var(--card); color: var(--fg); box-shadow: inset 0 -4px 0 var(--c); border-width: 2px; }
+.schnell-stufe[aria-pressed="true"] { background: var(--c); color: var(--c-fg); opacity: 1; box-shadow: var(--schatten-klein); }
+.schnell-stufe[aria-pressed="true"][style*="st-gold"] { background: var(--gold-glanz); }
+@media (pointer: coarse) { .schnell-stufe { min-height: 40px; } .schnell-kopfzeile { min-height: 44px; } }

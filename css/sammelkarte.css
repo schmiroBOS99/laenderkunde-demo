@@ -1,0 +1,93 @@
+/* Sammelkarte als Briefmarke (js/ui/sammelkarte.js): Stufen leer / gruen / dunkel / gold, Rückseite, Freischalt-Animation */
+.bm { --farbe: var(--st-gewusst); --feld: #fffaf0; --zahn: 0.44rem;
+  width: 15.5rem; padding: var(--zahn); position: relative; display: flex; flex-direction: column; color: #3a2410; background: var(--feld);
+  --loch: radial-gradient(circle calc(var(--zahn) * 0.64) at 50% 50%, #0000 96%, #000) calc(-1 * var(--zahn)) calc(-1 * var(--zahn)) / calc(2 * var(--zahn)) calc(2 * var(--zahn)) round;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, var(--loch); mask: linear-gradient(#000 0 0) content-box, var(--loch);
+  filter: drop-shadow(3px 3px 0 var(--braun)); }
+.bm-feld { flex: 1; margin: var(--zahn); border: 3px solid var(--farbe); display: flex; flex-direction: column; position: relative; background: var(--feld); overflow: hidden; }
+.bm-bild { position: relative; aspect-ratio: 210 / 150; background: var(--farbe); border-bottom: 3px solid var(--farbe); overflow: hidden; }
+.bm-umriss { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bm-umriss .sk-land { fill: var(--feld); stroke: var(--braun); stroke-width: 1; stroke-linejoin: round; }
+.bm-umriss .sk-kasten { fill: rgba(255, 255, 255, 0.22); stroke: var(--feld); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.bm-wert { position: absolute; top: 0.3rem; left: 0.5rem; font-family: var(--f-titel); font-size: 1.45rem; line-height: 1; color: var(--feld); text-shadow: 1px 1px 0 var(--braun); }
+.bm-ecke { position: absolute; top: 0.45rem; right: 0.45rem; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.bm-flagge { width: 1.9rem; height: 1.3rem; border: 2px solid var(--feld); object-fit: cover; display: block; }
+.bm-code { font-size: 0.6rem; font-weight: 700; display: grid; place-items: center; background: var(--feld); }
+.bm-kont { font-size: 0.55rem; font-weight: 700; color: var(--feld); text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55); letter-spacing: 0.3px; }
+.bm-name { font-family: var(--f-titel); font-size: 1.3rem; line-height: 1.1; text-align: center; padding: 0.4rem 0.3rem 0; }
+.bm-unter { text-align: center; font-size: 0.62rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.75; }
+.bm-fakten { list-style: none; margin: 0.25rem 0 0; padding: 0 0.6rem 0.4rem; display: flex; flex-direction: column; }
+.bm-fakten li { display: grid; grid-template-columns: 1.2rem 1fr; gap: 0.4rem; align-items: center; font-size: 0.74rem; line-height: 1.15; padding: 0.18rem 0; border-bottom: 1px dashed #dcc6a2; }
+.bm-fakten li:last-child { border-bottom: 0; }
+.bm-fakten .icon { width: 1.1rem; height: 1.1rem; --c: var(--farbe); }
+.bm-fakten small { display: block; font-size: 0.6rem; opacity: 0.7; font-weight: 600; }
+.bm-fakten b { font-weight: 700; }
+
+/* Noch nicht freigeschaltet: grau */
+.bm-leer { --farbe: #b9ad9a; filter: drop-shadow(3px 3px 0 var(--braun)) grayscale(0.6); }
+.bm-leer .bm-fakten b { opacity: 0.6; }
+
+/* Dunkelgrün: Gravurlinien, Innenlinie */
+.bm-dunkel { --farbe: var(--st-gelernt); }
+.bm-dunkel .bm-bild { background: var(--st-gelernt) repeating-linear-gradient(135deg, transparent 0 3px, rgba(255, 255, 255, 0.12) 3px 4px); }
+.bm-dunkel .sk-land { fill: #a9cf73; stroke: var(--feld); stroke-width: 1.3; }
+.bm-dunkel .bm-feld { outline: 1.5px solid var(--st-gelernt); outline-offset: -0.5rem; }
+
+/* Gold: Goldzähnung, dunkles Bild mit Guilloche, Goldumriss, Stempel */
+.bm-gold { --farbe: #a8770f; --feld: #fff8e4; background: var(--gold-glanz); }
+.bm-gold .bm-bild { background: radial-gradient(circle at 50% 40%, #5b3511, #2b1a0c 80%); }
+.bm-gold .bm-bild::before { content: ''; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 50% 50%, transparent 0 6px, rgba(247, 220, 131, 0.13) 6px 7px); }
+.bm-gold .sk-land { fill: url(#bm-gold); stroke: #fff3c4; stroke-width: 1; }
+.bm-gold .sk-kasten { fill: rgba(247, 220, 131, 0.1); stroke: #f3d06a; }
+.bm-gold .bm-wert { color: #f7dc83; text-shadow: 1px 1px 0 #1d1006; }
+.bm-gold .bm-flagge { border-color: #f3d06a; }
+.bm-gold .bm-kont { color: #f7dc83; }
+.bm-gold .bm-fakten .icon { --c: #d4a12a; }
+.bm-gold .bm-fakten li { border-bottom-color: #e2c98a; }
+.bm-stempel { position: absolute; right: -0.9rem; bottom: 3.2rem; width: 6.6rem; height: 6.6rem; transform: rotate(-16deg); color: #a8770f; opacity: 0.75; pointer-events: none; }
+.bm-stempel svg { width: 100%; height: 100%; }
+
+/* Rückseite: Feld in der Farbe der Stufe, Logo in Stufenfarben */
+.bm-rueck .bm-feld { background: var(--farbe) url(../assets/topo.svg) center / 18rem; background-blend-mode: soft-light; justify-content: center; align-items: center; gap: 0.6rem; }
+.bm-gold.bm-rueck .bm-feld { background-color: #d4a12a; background-image: url(../assets/topo.svg), var(--gold-glanz); background-blend-mode: soft-light, normal; }
+.bm-logo { width: 62%; aspect-ratio: 1; filter: drop-shadow(0 3px 0 rgba(43, 26, 12, 0.7)); }
+.bm-logo svg { width: 100%; height: 100%; display: block; }
+.bm-rueck-name { font-family: var(--f-titel); font-size: 1.4rem; color: #fff6e6; text-shadow: 1px 2px 0 #2b1a0c; }
+.bm-gold .bm-rueck-name { color: #3a2410; text-shadow: 0 1px 0 #fff3c4; }
+
+/* Dialog in der Abzeichen-Ansicht */
+.bm-dialog { display: flex; flex-direction: column; align-items: center; gap: 0.9rem; padding: 0.3rem 0 0.2rem; }
+.bm-dialog .hint { text-align: center; margin: 0; }
+
+/* Freischalt-Animation */
+.freischalt { position: fixed; inset: 0; z-index: 1000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+  background: rgba(33, 23, 16, 0.86); opacity: 0; transition: opacity 0.3s; overflow: hidden; --strahl: #a9cf73; }
+.freischalt.an { opacity: 1; }
+.freischalt-dunkel { --strahl: #6fae5f; }
+.freischalt-gold { --strahl: #f3d06a; }
+.freischalt-titel { text-align: center; color: #fff6e6; font-family: var(--f-titel); font-size: 1.6rem; opacity: 0; transform: translateY(-10px); transition: 0.5s 0.9s; z-index: 1; }
+.freischalt-titel small { display: block; font-family: var(--f-text); font-size: 0.95rem; opacity: 0.85; margin-top: 0.2rem; }
+.freischalt.an .freischalt-titel { opacity: 1; transform: none; }
+.freischalt-strahlen { position: absolute; left: 50%; top: 50%; width: 42rem; height: 42rem; margin: -21rem 0 0 -21rem; border-radius: 50%; opacity: 0;
+  background: repeating-conic-gradient(var(--strahl) 0 8deg, transparent 8deg 22deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 68%); mask: radial-gradient(circle, #000 18%, transparent 68%);
+  animation: freischalt-drehen 14s linear infinite; transition: opacity 0.6s 0.7s; }
+.freischalt.an .freischalt-strahlen { opacity: 0.55; }
+@keyframes freischalt-drehen { to { transform: rotate(360deg); } }
+.freischalt-wender { perspective: 1100px; z-index: 1; }
+.freischalt-innen { display: grid; transform-style: preserve-3d; animation: freischalt-ankommen 1.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.freischalt-innen > .bm { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.freischalt-innen > .bm-rueck { transform: rotateY(180deg); }
+@keyframes freischalt-ankommen {
+  0% { transform: translateY(110vh) rotateY(180deg) scale(0.6); }
+  45%, 60% { transform: translateY(0) rotateY(180deg) scale(1.03); }
+  100% { transform: translateY(0) rotateY(360deg) scale(1.06); } }
+.freischalt > .btn { z-index: 1; opacity: 0; transition: opacity 0.4s 1.6s; }
+.freischalt.an > .btn { opacity: 1; }
+.freischalt-konfetti { position: absolute; left: 50%; top: 50%; width: 9px; height: 14px; border-radius: 2px; pointer-events: none; animation: freischalt-konfetti 1.6s ease-out forwards; }
+@keyframes freischalt-konfetti { from { transform: translate(-50%, -50%) rotate(0); opacity: 1; } to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
+@media (max-height: 640px) { .freischalt .bm { width: 13rem; } .freischalt-titel { font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .freischalt-strahlen { animation: none; }
+  .freischalt-innen { animation: none; transform: none; }
+  .freischalt-innen > .bm-rueck { display: none; } }

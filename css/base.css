@@ -22,12 +22,14 @@
   --yellow: #f2b632;  --yellow-dark: #94680a;
   --pink: #efa48f;    --pink-dark: #a9503a;
   --green: #a9cf73;   --green-dark: #4f7a22;
+  --royal: #3558c9;   --royal-dark: #22398a;
   --purple: #c4b0d9;  --purple-dark: #6e5191;
   --teal: #7fc4b3;    --teal-dark: #2f7a68;
   --coral: #e8784f;   --coral-dark: #9c3f1c;
 
   /* Lernstand-Stufen (Höhenschichten-Farben) */
-  --st-gold: #f2b632;           --st-gold-dark: #94680a;
+  --st-gold: #d4a12a;           --st-gold-dark: #94680a;
+  --gold-glanz: linear-gradient(135deg, #f7dc83 0%, #d4a12a 40%, #f3d06a 58%, #a8770f 100%);
   --st-gelernt: #437a40;        --st-gelernt-dark: #2f5f2d;
   --st-gewusst: #a9cf73;        --st-gewusst-dark: #4f7a22;
   --st-nicht_gewusst: #e8784f;  --st-nicht_gewusst-dark: #9c3f1c;
@@ -74,7 +76,7 @@
 }
 .dunkel body::before { filter: invert(1) hue-rotate(180deg); opacity: .45; }
 /* Farbige Flächen behalten die helle Optik: dunkle Kontur, cremefarbene Einlagen */
-.dunkel .tile, .dunkel .tile-subs .btn, .dunkel .heute-weiter, .dunkel .card-front, .dunkel .stufe-btn, .dunkel .btn-bad, .dunkel .serie-balken > div, .dunkel .pill input:checked + .pill-body, .dunkel .gruppe.voll .gruppe-alle, .dunkel .reiter a[aria-current], .dunkel .rang:not(.rang-entdecker):not(.rang-leer) { --braun: #3a2410; --card: #fff6e6; }
+.dunkel .tile, .dunkel .stat-icon, .dunkel .tile-subs .btn, .dunkel .heute-weiter, .dunkel .card-front, .dunkel .stufe-btn, .dunkel .btn-bad, .dunkel .serie-balken > div, .dunkel .pill input:checked + .pill-body, .dunkel .gruppe.voll .gruppe-alle, .dunkel .reiter a[aria-current], .dunkel .rang:not(.rang-entdecker):not(.rang-leer) { --braun: #3a2410; --card: #fff6e6; }
 .dunkel .dialog::backdrop { background: rgba(0, 0, 0, .6); }
 
 
@@ -164,7 +166,7 @@ body { padding-bottom: var(--sicher-unten); padding-left: var(--sicher-links); p
 }
 
 .topnav { display: flex; gap: 4px; }
-.topnav a, .nav-info {
+.topnav a {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -175,8 +177,7 @@ body { padding-bottom: var(--sicher-unten); padding-left: var(--sicher-links); p
   font-weight: 700;
   border: 2px solid transparent;
 }
-.nav-info { background: none; font-size: 1rem; }
-.topnav a:hover, .nav-info:hover { background: var(--card); }
+.topnav a:hover { background: var(--card); }
 .topnav a[aria-current="page"] { background: var(--card); border: var(--rand); }
 
 /* Knopf: Fläche --c, brauner Rand mit Versatz-Schatten */
@@ -220,6 +221,19 @@ body { padding-bottom: var(--sicher-unten); padding-left: var(--sicher-links); p
 .s-gewusst { fill: var(--st-gewusst); background: var(--st-gewusst); color: var(--tinte); }
 .s-nicht_gewusst { fill: var(--st-nicht_gewusst); background: var(--st-nicht_gewusst); color: var(--tinte); }
 .s-neu { fill: var(--st-neu); background: var(--st-neu); color: var(--fg); }
+
+/* Gold metallisch überall (Weltkarte: SVG-Verlauf #gold-glanz in map.js), größere Flächen mit wanderndem Glanzlicht */
+.s-gold, .rang-grossmeister, .card-stichprobe,
+.stufe-btn[style*="st-gold"], .tour-stufe[style*="st-gold"]::before,
+.pill[style*="st-gold"] input:checked + .pill-body { background-image: var(--gold-glanz) !important; }   /* gegen spätere „background:“-Kurzformen */
+.glanz, .stufe-btn[style*="st-gold"], .rang-grossmeister { position: relative; overflow: hidden; }
+.glanz::after, .stufe-btn[style*="st-gold"]::after, .rang-grossmeister::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  transform: translateX(-120%); animation: glanz 3.2s ease-in-out infinite;
+}
+@keyframes glanz { 55%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) { .glanz::after, .stufe-btn[style*="st-gold"]::after, .rang-grossmeister::after { animation: none; display: none; } }
 
 /* Info-Knopf (Erklärungen) */
 .info-btn {
@@ -315,11 +329,11 @@ body { padding-bottom: var(--sicher-unten); padding-left: var(--sicher-links); p
 
 @media (max-width: 640px) {
   .logo-text { display: none; }
-  .topnav a span, .nav-info span { font-size: .9rem; }
+  .topnav a span { font-size: .9rem; }
 }
 @media (max-width: 480px) {
-  .topnav a, .nav-info { padding: 8px; }
-  .topnav a span, .nav-info span { display: none; }
+  .topnav a { padding: 8px; }
+  .topnav a span { display: none; }
 }
 
 /* Zweifarbige Symbole: braune Kontur, Fläche in der Kategoriefarbe */
@@ -333,7 +347,7 @@ svg.icon.zwei { color: var(--braun); stroke-width: 1.8; stroke-linejoin: round; 
 /* Touch-Geräte: Ziele mind. 44–48 px. Kleine Symbol-Knöpfe und Textlinks behalten ihre Optik,
    bekommen aber eine unsichtbar vergrößerte Trefferfläche (::after). */
 @media (pointer: coarse) {
-  .topnav a, .nav-info, .logo { min-height: 48px; min-width: 48px; justify-content: center; }
+  .topnav a, .logo { min-height: 48px; min-width: 48px; justify-content: center; }
   .pill-body { min-height: 48px; }
   .reiter a, .serie-ziel, .land-stufe, .stufe-btn, .btn-gewusst, .btn-nicht { min-height: 44px; }
   .cards:has(.card-lernen) { --karte-h: 16.375rem; }

@@ -1,0 +1,17 @@
+/* Länderabzeichen (Lernstand → Abzeichen) */
+.abz { display: inline-grid; place-items: center; width: 3.6rem; height: 3.6rem; border-radius: 50%; border: var(--rand); box-shadow: var(--schatten-klein); background: var(--st-neu); flex: none; }
+.abz-gruen { background: var(--st-gewusst); }
+.abz-dunkel { background: var(--st-gelernt); }
+.abz-gold { background: var(--st-gold) var(--gold-glanz); }
+.abz-flagge { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--braun); background: var(--card); }
+.abz-code { display: grid; place-items: center; font-size: .75rem; font-weight: 700; }
+.abz-leer { box-shadow: none; border-style: dashed; border-color: var(--border); }
+.abz-leer .abz-flagge { filter: grayscale(1); opacity: .45; border-color: var(--border); }
+.abz-klein { width: 1.1rem; height: 1.1rem; box-shadow: none; vertical-align: -3px; margin-right: 6px; }
+.abz-summe { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.abz-zahl { color: var(--muted); font-weight: 700; }
+.abz-raster { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: 12px 6px; }
+.abz-knopf { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 4px 2px; border: 0; background: none; color: var(--fg); cursor: pointer; font: inherit; }
+.abz-knopf:hover .abz { transform: translateY(-2px); }
+.abz-name { font-size: .78rem; font-weight: 700; text-align: center; line-height: 1.2; hyphens: auto; overflow-wrap: anywhere; }
+.abz-knopf:has(.abz-leer) .abz-name { color: var(--muted); }

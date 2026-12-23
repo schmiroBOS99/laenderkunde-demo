@@ -1,4 +1,5 @@
-// Startseite: Block „Heute“ (Tagesziel, Serie, Jetzt lernen), darunter Kacheln Lernen, Testen, 3 Leben, Lernstand.
+// Startseite: Block „Heute“ (Tagesziel, Serie, Jetzt lernen), darunter Kacheln Lernen, Länder, (Testen,) 3 Leben, Lernstand.
+import { TESTMODUS } from '../funktionen.js';
 import { zeigeRechtliches } from './rechtliches.js';
 import { t as tr, LOCALE } from '../i18n/index.js';
 import { loadProgress, statusOf } from '../storage/progress.js';
@@ -45,13 +46,12 @@ function heuteBox(neuZeichnen, weiter) {
       icon('karten'), t.erreicht ? tr('Weiterlernen') : tr('Jetzt lernen'), icon('pfeil')));
 }
 
-// hooks: { onQuick(art), onRepeat() }
+// hooks: { onQuick(art) }
 export function renderHome(root, data, hooks) {
   const progress = loadProgress();
   let gesamt = 0;
   let gelernt = 0;
   let gewusst = 0;
-  let falsch = 0;
   for (const c of Object.values(data.staaten)) {
     for (const p of data.properties) {
       if (c[p.key] === null || c[p.key] === undefined) continue;
@@ -59,7 +59,6 @@ export function renderHome(root, data, hooks) {
       const s = statusOf(progress, c.iso3, p.key);
       if (s === 'gelernt' || s === 'gold') gelernt += 1;
       if (s === 'gewusst') gewusst += 1;
-      if (s === 'nicht_gewusst') falsch += 1;
     }
   }
 
@@ -72,14 +71,14 @@ export function renderHome(root, data, hooks) {
         el('span', {}, tr('dazu {n} gewusst', { n: fmt.format(gewusst) })))),
     heuteBox(() => renderHome(root, data, hooks), () => hooks.onQuick('lernen')),
     el('div', { class: 'tiles' },
-      tile('Lernen', 'karten', 'orange', '#/lernen', [
-        sub('Fehler üben', 'wiederholen', hooks.onRepeat, falsch === 0)]),
-      tile('Testen', 'testen', 'coral', '#/testen', [
-        sub('Schnellstart', 'zufall', () => hooks.onQuick('testen'))]),
+      tile('Lernen', 'karten', 'orange', '#/lernen'),
+      tile('Länder', 'globus', 'blue', '#/laender'),
+      ...(TESTMODUS ? [tile('Testen', 'testen', 'coral', '#/testen', [
+        sub('Schnellstart', 'zufall', () => hooks.onQuick('testen'))])] : []),
       tile('3 Leben', 'herz', 'pink', '#/leben'),
       tile('Lernstand', 'diagramm', 'green', '#/lernstand', [
         el('a', { class: 'btn', href: '#/karte' }, icon('globus'), tr('Weltkarte'))],
       rangBadge(rang(data.staaten, data.properties, progress).rang))),
-    el('footer', { class: 'home-fuss' }, ...[['datenschutz', 'Datenschutz'], ['impressum', 'Impressum'], ['quellen', 'Quellen & Lizenzen']]
+    el('footer', { class: 'home-fuss' }, ...[['datenschutz', 'Datenschutz & Impressum'], ['quellen', 'Quellen & Haftung']]
       .map(([teil, text]) => el('button', { type: 'button', onclick: () => zeigeRechtliches(teil) }, text)))));
 }

@@ -8,6 +8,7 @@ import { propFarbe, gruppiert, STATUS } from './theme.js';
 import { infoButton, oeffne } from './info.js';
 import { rang, RAENGE } from '../data/raenge.js';
 import { renderMap } from './map.js';
+import { renderAbzeichen } from './abzeichen.js';
 
 const fmt = new Intl.NumberFormat(LOCALE);
 
@@ -28,7 +29,7 @@ export const rangBadge = (r, gross = false) => r
 
 function zeigeRaenge() {
   oeffne([t('Wissensränge')],
-    el('p', {}, t('Ränge gibt es je Kategorie, je Gruppe und insgesamt – immer über alle Staaten der Welt (ohne Gebiete). Es zählen nur bestätigte Karten, also im Test richtig eingegebene. Selbst eingestufte Karten zählen erst, wenn du sie im Test bestätigst; rote Karten zählen immer als rot.')),
+    el('p', {}, t('Ränge gibt es je Kategorie, je Gruppe und insgesamt – immer über alle Staaten der Welt (ohne Gebiete). Es zählt die Stufe, die du beim Lernen gewählt hast; „abgefragt“ heißt, die Karte hat schon eine Stufe.')),
     el('ul', { class: 'rang-liste' }, ...RAENGE.map(r => el('li', {}, rangBadge(r), ` ${t(r.regel)}`))));
 }
 
@@ -42,7 +43,7 @@ function rangPanel(data, progress) {
     el('div', { class: 'rang-gesamt' },
       rangBadge(gesamt.rang, true),
       el('span', { class: 'rang-info' },
-        t('{b} bestätigt · {r} rot · {n} Karten (alle Staaten)', { b: pct(gesamt.z.bestaetigt), r: pct(gesamt.z.rot), n: fmt.format(gesamt.z.gesamt) }))),
+        t('{b} abgefragt · {r} rot · {n} Karten (alle Staaten)', { b: pct(gesamt.z.bestaetigt + gesamt.z.rot), r: pct(gesamt.z.rot), n: fmt.format(gesamt.z.gesamt) }))),
     el('ul', { class: 'rang-gruppen' }, ...gruppiert(data.properties).map(([gruppe, props]) =>
       el('li', {}, el('span', {}, t(gruppe)), rangBadge(rang(data.staaten, props, progress).rang)))));
 }
@@ -55,7 +56,7 @@ function zeile(prop, i, z, r) {
     el('div', { class: 'stat-main' },
       el('div', { class: 'stat-label' },
         el('span', { class: 'stat-name' }, prop.label, infoButton(prop, i), rangBadge(r)),
-        el('span', { class: 'stat-zahl', title: t('Gold · gefestigt · gewusst · nicht gewusst / Karten gesamt') },
+        el('span', { class: 'stat-zahl', title: t('Verankert · gefestigt · gewusst · nicht gewusst / Karten gesamt') },
           `${fmt.format(z.gold)} · ${fmt.format(z.gelernt)} · ${fmt.format(z.gewusst)} · ${fmt.format(z.nicht_gewusst)} / ${fmt.format(gesamt)}`)),
       el('div', { class: 'stat-bar', title: STATUS.map(([k, label]) => `${t(label)} ${z[k]}`).join(', ') },
         // „Neu“ ist der leere Rest des Balkens
@@ -63,14 +64,22 @@ function zeile(prop, i, z, r) {
           el('span', { class: `s-${k}`, style: `width: ${anteil(z[k])}` })))));
 }
 
-// ansicht: "uebersicht" (#/lernstand) | "karte" (#/karte)
+// ansicht: "uebersicht" (#/lernstand) | "karte" (#/karte) | "abzeichen" (#/abzeichen)
 // onChange wird nach Import/Zurücksetzen aufgerufen (Seite neu aufbauen).
 export function renderProgressPage(root, data, ansicht, onChange) {
   const reiter = el('nav', { class: 'reiter', 'aria-label': t('Ansicht') },
     el('a', { href: '#/lernstand' }, icon('diagramm'), t('Übersicht')),
-    el('a', { href: '#/karte' }, icon('globus'), t('Weltkarte')));
-  reiter.children[ansicht === 'karte' ? 1 : 0].setAttribute('aria-current', 'page');
+    el('a', { href: '#/karte' }, icon('globus'), t('Weltkarte')),
+    el('a', { href: '#/abzeichen' }, icon('abzeichen'), t('Abzeichen')));
+  reiter.children[{ karte: 1, abzeichen: 2 }[ansicht] ?? 0].setAttribute('aria-current', 'page');
   const kopf = el('header', { class: 'lernstand-kopf' }, el('h1', {}, t('Lernstand')), reiter);
+
+  if (ansicht === 'abzeichen') {
+    const inhalt = el('div', { class: 'abz-seite' });
+    root.replaceChildren(el('section', { class: 'page-narrow' }, kopf, inhalt));
+    renderAbzeichen(inhalt, data);
+    return;
+  }
 
   if (ansicht === 'karte') {
     const inhalt = el('div');
@@ -83,6 +92,27 @@ export function renderProgressPage(root, data, ansicht, onChange) {
   }
 
   const progress = loadProgress();
+
+  root.replaceChildren(el('section', { class: 'page-narrow' },
+    kopf,
+    rangPanel(data, progress),
+    el('div', { class: 'panel' },
+      el('div', { class: 'panel-head' },
+        el('h2', {}, t('Fortschritt')),
+        el('div', { class: 'legend-mini' },
+          ...STATUS.flatMap(([k, label]) => [el('span', { class: `dot s-${k === 'neu' ? 'leer' : k}` }), t(label)]))),
+      ...gruppiert(data.properties).flatMap(([gruppe, props]) => [
+        el('h3', { class: 'stat-group' }, t(gruppe)),
+        el('ul', { class: 'stat-list' },
+          ...props.map(p => zeile(p, data.properties.indexOf(p), zaehle(data, p, progress),
+            rang(data.staaten, [p], progress).rang)))])),
+    el('div', { class: 'panel' },
+      el('div', { class: 'panel-head' }, el('h2', {}, t('Sichern und übertragen'))),
+      ...sicherung(onChange))));
+}
+
+// Hinweis, Export/Import/Zurücksetzen (Lernstand und Einstellungen); onChange nach Import/Zurücksetzen.
+export function sicherung(onChange) {
   const status = el('p', { class: 'panel-status' });
 
   const file = el('input', { type: 'file', accept: '.json,application/json', hidden: true });
@@ -100,33 +130,19 @@ export function renderProgressPage(root, data, ansicht, onChange) {
   });
 
   const datum = new Date().toISOString().slice(0, 10);
-  root.replaceChildren(el('section', { class: 'page-narrow' },
-    kopf,
-    rangPanel(data, progress),
-    el('div', { class: 'panel' },
-      el('div', { class: 'panel-head' },
-        el('h2', {}, t('Fortschritt')),
-        el('div', { class: 'legend-mini' },
-          ...STATUS.flatMap(([k, label]) => [el('span', { class: `dot s-${k === 'neu' ? 'leer' : k}` }), t(label)]))),
-      ...gruppiert(data.properties).flatMap(([gruppe, props]) => [
-        el('h3', { class: 'stat-group' }, t(gruppe)),
-        el('ul', { class: 'stat-list' },
-          ...props.map(p => zeile(p, data.properties.indexOf(p), zaehle(data, p, progress),
-            rang(data.staaten, [p], progress).rang)))])),
-    el('div', { class: 'panel' },
-      el('div', { class: 'panel-head' }, el('h2', {}, t('Sichern und übertragen'))),
-      el('p', { class: 'hint' }, t(istApp ? 'Der Lernstand liegt nur auf diesem Gerät und geht beim Deinstallieren verloren. Exportiere ihn als Sicherung oder um ihn auf ein anderes Gerät zu übertragen.'
-        : 'Der Lernstand liegt nur in diesem Browser. Exportiere ihn als Sicherung oder um ihn in einem anderen Browser zu importieren.')),
-      el('div', { class: 'panel-buttons' },
-        el('button', { type: 'button', class: 'btn',
-          onclick: () => speichereDatei(exportProgress(), `lernstand-${datum}.json`) }, icon('export'), t('Exportieren')),
-        el('button', { type: 'button', class: 'btn', onclick: () => file.click() }, icon('import'), t('Importieren')),
-        el('button', { type: 'button', class: 'btn danger', onclick: () => {
-          if (confirm(t('Gesamten Lernstand löschen? Das kann nicht rückgängig gemacht werden.'))) {
-            resetProgress();
-            onChange();
-          }
-        } }, icon('loeschen'), t('Zurücksetzen'))),
-      file,
-      status)));
+  return [
+    el('p', { class: 'hint' }, t(istApp ? 'Der Lernstand liegt nur auf diesem Gerät und geht beim Deinstallieren verloren. Exportiere ihn als Sicherung oder um ihn auf ein anderes Gerät zu übertragen.'
+      : 'Der Lernstand liegt nur in diesem Browser. Exportiere ihn als Sicherung oder um ihn in einem anderen Browser zu importieren.')),
+    el('div', { class: 'panel-buttons' },
+      el('button', { type: 'button', class: 'btn',
+        onclick: () => speichereDatei(exportProgress(), `lernstand-${datum}.json`) }, icon('export'), t('Exportieren')),
+      el('button', { type: 'button', class: 'btn', onclick: () => file.click() }, icon('import'), t('Importieren')),
+      el('button', { type: 'button', class: 'btn danger', onclick: () => {
+        if (confirm(t('Gesamten Lernstand löschen? Das kann nicht rückgängig gemacht werden.'))) {
+          resetProgress();
+          onChange();
+        }
+      } }, icon('loeschen'), t('Zurücksetzen'))),
+    file,
+    status];
 }
